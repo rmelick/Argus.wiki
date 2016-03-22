@@ -6,5 +6,5 @@
 * [Transforms](Transforms)
 * [Web Service API](Web Service API)
 * [Administration](Administration)
-* [FAQ](FAQ)
 * [Contributing](Contributing)
+* [FAQ](FAQ)
