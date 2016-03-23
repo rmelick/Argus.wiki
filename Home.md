@@ -1,5 +1,5 @@
 
-### What is Argus?
+### Overview
 
 Argus is a time series data collection, visualization, and monitoring service designed to provide both near real time and historical insight to your enterprise data. Whether its data center operations, mobile device events, or performance metrics, the growth in the volume of data to be monitored, analyzed, and correlated has outpaced the capabilities of any single person or group of people. With so much data available, the goal of Argus is to provide quick insight into that data and facilitate immediate action at the point of concern. In short, the goal of Argus is to inform organizations rather than having organizations seek information.
 
