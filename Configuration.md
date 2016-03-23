@@ -3,9 +3,10 @@
 Argus is built using a lot of different services. Some services have more than one implementation. We have made the configuration dynamic, in the sense that switching over from one implementation of a service to another does not require rebuilding the source.
 
 On system startup, Argus loads configuration properties from files specified by the following 2 properties (passed as VM arguments). None of them are required. If both of them are skipped, then the default configuration will be used:
-* argus.config.private.location
-* argus.config.public.location
-
+```
+argus.config.private.location
+argus.config.public.location
+```
 Properties from public location override the properties from private location.
 
 Argus properties are broken down into 2 parts:
