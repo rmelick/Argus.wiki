@@ -50,146 +50,30 @@ Argus is built using a lot of different services. Some services have more than o
 ### Root-level properties: 
 | Name | Description | Default Value |
 | --- | --- | --- |
-| git status | List all new or modified files | abc |
-| git diff | Show file differences that haven't bee | xyz |
-
-Property Name
-Description
-Example
-Default Value
-system.property.build
-System build number.
-2016-03
-XXXX-XX
-system.property.version
-System version.
-1.0
-X.X
-system.property.log.level
-Logging level for emitting logs in the system. Options available are:
-TRACE, DEBUG, INFO, WARN, ERROR
-DEBUG
-INFO
-system.property.admin.email
-This is admin email. All admin related emails will be sent to this address.
-someone@mycompany.com
-someone@mycompany.com
-system.property.mail.enabled
-This determines whether mails should be sent out from the system or not. May want to turn this off for test/development purposes. 
-true or false
-false
-system.property.goc.enabled
-
-
-true or false
-false
-system.property.client.threads
-
-
-8
-2
-system.property.client.connect.timeout
-
-
-
-
-10000
-service.binding.cache
-The concrete implementation to bind to the cache service. Option available are:
-NoOperationCacheService
-RedisCacheService
-
-
-com.salesforce.dva.argus.service.cache.NoOperationCacheService
-service.config.cache
-
-
-
-
-cache.properties
-service.binding.mq
-The concrete implementation to bind to the internal messaging service.
-
-
-com.salesforce.dva.argus.service.mq.kafka.KafkaMessageService
-service.config.mq
-
-
-
-
-mq.properties
-service.binding.alert
-The concrete implementation to bind to the alert service.
-
-
-com.salesforce.dva.argus.service.alert.DefaultAlertService
-service.config.alert
-
-
-
-
-argus.properties
-service.binding.scheduling
-The concrete implementation to bind to the scheduling service.
-
-
-com.salesforce.dva.argus.service.schedule.DefaultSchedulingService
-service.config.scheduling
-
-
-
-
-argus.properties
-service.binding.mail
-The concrete implementation to bind to the mail service.
-
-
-com.salesforce.dva.argus.service.mail.DefaultMailService
-service.config.mail
-
-
-
-
-argus.properties
-service.binding.auth
-The concrete implementation to bind to the authentication service. Options available are:
-LDAPAuthService
-NoAuthService
-
-
-com.salesforce.dva.argus.service.auth.LDAPAuthService
-service.config.auth
-
-
-
-
-argus.properties
-service.binding.schema
-The concrete implementation to bind to the schema service. Options available are:
-HbaseSchemaService
-AsyncHbaseSchemaService
-
-
-com.salesforce.dva.argus.service.schema.HbaseSchemaService
-service.config.schema
-
-
-
-
-argus.properties
-service.binding.tsdb
-The concrete implementation to bind to the TSDB service. Options available are:
-DefaultTSDBService
-CachedTSDBService
-
-
-com.salesforce.dva.argus.service.tsdb.DefaultTSDBService
-service.config.tsdb
-
-
-
-
-argus.properties
+| system.property.build | System build number. | XXXX-XX |
+| system.property.version | System version. | X.X |
+| system.property.log.level | Logging level for emitting logs in the system. Options available are: TRACE, DEBUG, INFO, WARN, ERROR | INFO |
+| system.property.admin.email | This is admin email. All admin related emails will be sent to this address. | someone@mycompany.com |
+| system.property.mail.enabled | This determines whether mails should be sent out from the system or not. May want to turn this off for test/development purposes. | false |
+| system.property.goc.enabled | Some description | false |
+| system.property.client.threads |  | 2 |
+| system.property.client.connect.timeout |  | 10000 |
+| service.binding.cache | The concrete implementation to bind to the cache service. Option available are: NoOperationCacheService, RedisCacheService | com.salesforce.dva.argus.service.cache.NoOperationCacheService |
+| service.config.cache |  | cache.properties |
+| service.binding.mq | The concrete implementation to bind to the internal messaging service. | com.salesforce.dva.argus.service.mq.kafka.KafkaMessageService |
+| service.config.mq |  | mq.properties |
+| service.binding.alert | The concrete implementation to bind to the alert service. | com.salesforce.dva.argus.service.alert.DefaultAlertService |
+| service.config.alert |  | argus.properties |
+| service.binding.scheduling | The concrete implementation to bind to the scheduling service. | com.salesforce.dva.argus.service.schedule.DefaultSchedulingService |
+| service.config.scheduling | | argus.properties
+| service.binding.mail | The concrete implementation to bind to the mail service. | com.salesforce.dva.argus.service.mail.DefaultMailService
+| service.config.mail | | argus.properties
+| service.binding.auth | The concrete implementation to bind to the authentication service. Options available are: LDAPAuthService, NoAuthService | com.salesforce.dva.argus.service.auth.LDAPAuthService
+| service.config.auth | | argus.properties
+| service.binding.schema | The concrete implementation to bind to the schema service. Options available are: HbaseSchemaService, AsyncHbaseSchemaService | com.salesforce.dva.argus.service.schema.HbaseSchemaService
+| service.config.schema | | argus.properties |
+| service.binding.tsdb | The concrete implementation to bind to the TSDB service. Options available are: DefaultTSDBService, CachedTSDBService | com.salesforce.dva.argus.service.tsdb.DefaultTSDBService
+| service.config.tsdb | | argus.properties
 
 ### Service-level properties: 
 
