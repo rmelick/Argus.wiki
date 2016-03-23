@@ -24,6 +24,34 @@ Once you all these components up and running, it’s time now to download Argus,
   * ArgusWeb - This is Argus stock UI. Argus embraces a complete service oriented architecture. To that end, our UI contains no dynamic content, just static js, css and html5 that eventually call into the web service endpoints.
   * argus-build.properties - These are the properties that are used for two specific purposes, which are configuring the build of Argus and specifying the runtime configuration for integration tests.  The only required properties are those that start with ‘build.*”.  Optionally you can set any other Argus runtime configuration in order to wire up Argus to systems required to run the integration tests.  Below is an example configuration file.
 
+/* 
+The persistence unit definition. Here we’re using in memory derby. Whatever persistence unit you add here will get packaged with the artifact.  You’ll want to change it depending on whether you’re testing or running in production.
+*/
+build.property.persistence.unit=<provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>\n    <exclude-unlisted-classes>false</exclude-unlisted-classes>\n    <properties>\n      <property name="javax.persistence.schema-generation.database.action" value="drop-and-create-tables"/>\n      <property name="javax.persistence.jdbc.driver" value="org.apache.derby.jdbc.EmbeddedDriver"/>\n      <property name="javax.persistence.jdbc.url" value="jdbc:derby:memory:argus;create=true"/>\n      <property name="javax.persistence.jdbc.user" value="root"/>\n      <property name="javax.persistence.jdbc.password" value="root"/>\n      <property name="eclipselink.ddl-generation" value="drop-and-create-tables"/>\n      <property name="eclipselink.logging.level" value="SEVERE"/>\n      <property name="eclipselink.logging.parameters" value="true"/>\n      <property name="eclipselink.target-database" value="DERBY"/>\n      <property name="eclipselink.canonicalmodel.subpackage" value="unit"/>\n    </properties>
+
+/*
+Indicate in the web.xml whether secure cookies should be used.
+*/
+build.property.secure.cookies=true
+
+/*
+The following properties are regular Argus configuration, but are just used to configure the integration tests.  None of these get packaged with the artifact. These are described in detail in [service-level](#service-level-properties) properties.
+*/
+system.property.log.level=ERROR
+system.property.mail.enabled=false
+service.property.mq.connection.count=2
+service.property.mq.endpoint=vm\://localhost?broker.persistent\=false
+service.property.auth.ldap.authtype=simple
+service.property.auth.ldap.endpoint=ldaps://ldaps.yourcompany.com:636
+service.property.auth.ldap.searchbase=OU=users,DC=yourcompany,DC=com:OU\=robots,DC\=yourcompany,DC\=com
+service.property.auth.ldap.searchdn=CN=ldap_search_user,OU=users,DC=yourcompany,DC=com
+service.property.auth.ldap.searchpwd=ldap_search_user_password
+service.property.auth.ldap.usernamefield=sAMAccountName
+service.property.tsdb.connection.count=2
+service.property.tsdb.endpoint.read=http://tsdbreadendpoint:4466
+service.property.tsdb.endpoint.timeout=10000
+service.property.tsdb.endpoint.write=http://tsdbwriteendpoint:4477
+
 3. Return back to the parent Argus directory.
 
 4. Once you have correctly set the above properties, run maven install/package within Argus directory. (Make sure you have maven installed on your system before you run this command). At the end of this command, you should see something like this:
