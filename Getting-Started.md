@@ -16,8 +16,13 @@ Once you all these components up and running, it’s time now to download Argus,
 ### Download Argus source and build it:
 
 - Download Argus from Github.
+
 [[images/git_clone.png]]
+
 - cd into the Argus directory and list all the files.
+
+[[images/all_dirs.png]]
+
   * ArgusCore - This is the core directory which contains all the business services.
   * ArgusClient - We will talk about this in detail at a later point. 
   * ArgusWebServices - This contains RESTFul services that wrap the core services and expose them to users as web service endpoints. 
