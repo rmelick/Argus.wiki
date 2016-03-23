@@ -3,7 +3,7 @@
 * [Architecture](Architecture)
 * [Configuration](Configuration)
 * [User Guide](User Guide)
-* [Data Model](Data Model)
+* [Data Model](Alert)
   * [Alert](Alert)
 * [Transforms](Transforms)
 * [Web Service API](Web Service API)
