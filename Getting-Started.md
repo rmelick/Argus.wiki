@@ -70,6 +70,7 @@ service.property.tsdb.endpoint.write=http://tsdbwriteendpoint:4477
 If everything went well, the build process should have created a target directory under each of the above mentioned projects (except for ArgusWeb). We will need the following 2 deployables:
 - ArgusWebServices/target/argus-webservices-version-SNAPSHOT.war
 - ArgusClient/target/argus-client-version-SNAPSHOT-jar-with-dependencies.jar
+
 Before you can deploy the web application archive (.war) file that got generated as part of the above process, let’s see how we can configure Argus to use the different services (OpenTSDB, Kafka, Redis etc.) mentioned at the beginning of the quick start guide.
 
 ### Configure Argus:
