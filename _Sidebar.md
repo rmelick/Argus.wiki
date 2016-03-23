@@ -4,6 +4,7 @@
 * [Configuration](Configuration)
 * [User Guide](User Guide)
 * [Data Model](Data Model)
+  * [Alert](Alert)
 * [Transforms](Transforms)
 * [Web Service API](Web Service API)
 * [Administration](Administration)
