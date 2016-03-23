@@ -37,6 +37,7 @@ build.property.secure.cookies=true
 /*
 The following properties are regular Argus configuration, but are just used to configure the integration tests.  None of these get packaged with the artifact. These are described in detail in [service-level](#service-level-properties) properties.
 */
+
 system.property.log.level=ERROR
 system.property.mail.enabled=false
 service.property.mq.connection.count=2
