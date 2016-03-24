@@ -65,7 +65,7 @@ service.property.tsdb.endpoint.write=http://tsdbwriteendpoint:4477
 - Return back to the parent Argus directory.
 - Once you have correctly set the above properties, run maven install/package within Argus directory. (Make sure you have maven installed on your system before you run this command). At the end of this command, you should see something like this:
 
-
+[[images/mvn_install_success.png]]
 	
 If everything went well, the build process should have created a target directory under each of the above mentioned projects (except for ArgusWeb). We will need the following 2 deployables:
 ```
