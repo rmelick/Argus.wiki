@@ -33,7 +33,7 @@ Output:
 []
 ```
 
-##### 'Example 2: ABOVE(-1d:scope:metric:avg:4h-avg, $0.5)`
+##### `Example 2: ABOVE(-1d:scope:metric:avg:4h-avg, $0.5)`
 ```javascript
 Input:
 {
