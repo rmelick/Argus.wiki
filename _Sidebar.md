@@ -6,6 +6,7 @@
 * [Data Model](Alert)
   * [Alert](Alert)
   * [Audit](Audit)
+  * [Credentials](Credentials)
 * [Transforms](Transforms)
 * [Web Service API](Web Service API)
 * [Administration](Administration)
