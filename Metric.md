@@ -4,9 +4,9 @@
 | --- | --- | ---
 | scope | string | The scope of the metric. 
 | metric | string | The name of the time series metric. 
-| tags | string{} | A map of tag key value pairs for the metric. 
+| tags | map\<string, string\> | A map of tag key value pairs for the metric. 
 | namespace | string | The namespace for the metric.  If null, then the metric belongs to the global namespace. 
-| datapoints | string{} | A map of epoch timestamps and their corresponding metric values.
+| datapoints | map\<long, string\> | A map of epoch timestamps and their corresponding metric values.
 
 #### Example Metric Entity:
 
