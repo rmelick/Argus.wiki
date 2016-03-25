@@ -19,7 +19,7 @@ The Annotation object encapsulates event information that can be associated with
   "scope": "argus.jvm",
   "metric": "file.descriptor.open",
   "tags": {
-    "host": "perfeng-tools4-1-sfm.ops.sfdc.net"
+    "host": "app4-1-argus.net"
   },
   "source": "ARGUS-ALERTS",
   "id": "ID",
@@ -30,7 +30,7 @@ The Annotation object encapsulates event information that can be associated with
     "Trigger Name": "Open Descriptors >= 1000",
     "Alert Name": "ARGUS: File Descriptor Alert",
     "user": "admin",
-    "Tags": "{host=perfeng-tools4-1-sfm.ops.sfdc.net}"
+    "Tags": "{host=app4-1-argus.net}"
   }
 }
 ```
