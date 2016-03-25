@@ -15,5 +15,15 @@ The Namespace object encapsulates information about a namespace which can be use
 #### Example Namespace Entity:
 
 ```javascript
-
+{
+  "id": 298122,
+  "createdById": 101260,
+  "createdDate": 1447025129812,
+  "modifiedById": 101260,
+  "modifiedDate": 1447025129812,
+  "qualifier": "bhinavs_namespace",
+  "usernames": [
+    "bhinav.sura"
+  ]
+}
 ```
