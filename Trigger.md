@@ -26,7 +26,7 @@ The Trigger object encapsulates information about alert conditions for which to 
   "modifiedById": 100301,
   "modifiedDate": 1446163333291,
   "type": "LESS_THAN",
-  "name": "ULIAGENT:SR1.CHI Health (trigger)",
+  "name": "My Trigger Name",
   "threshold": 1,
   "secondaryThreshold": -1,
   "inertia": 600000,
