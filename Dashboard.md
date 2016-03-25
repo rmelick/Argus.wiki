@@ -15,7 +15,7 @@ The dashboard object encapsulates information that can be used by a visualizatio
 | shared | boolean | Indicates if the dashboard is visible by other users. 
 | description | string | A brief description of the dashboard. 
 
-#### Example Dashboard Entity
+#### Example Dashboard Entity:
 
 ```javascript
 {
