@@ -8,6 +8,7 @@
   * [Audit](Audit)
   * [Credentials](Credentials)
   * [Trigger](Trigger)
+  * [Notification](Notification)
 * [Transforms](Transforms)
 * [Web Service API](Web Service API)
 * [Administration](Administration)
