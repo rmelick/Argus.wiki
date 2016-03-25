@@ -18,7 +18,7 @@ The History object encapsulates runtime information for data model objects that 
 {
   "id": 47292399,
   "createdDate": 1447022110758,
-  "message": "11/08/2015 22:35:10 GMT : Job started.”,
+  "message": "11/08/2015 22:35:10 GMT : Job started.",
   "entityId": 100332,
   "jobStatus": "SUCCESS",
   "waitTime": 0,
