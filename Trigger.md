@@ -17,7 +17,7 @@ The Trigger object encapsulates information about alert conditions for which to 
 | alertId | bigint | The unique ID of the alert with which the trigger is associated.
 | notificationIds | bigint[] | The set of unique IDs of notifications with which the trigger is associated.
 
-Example Trigger Entity:
+#### Example Trigger Entity:
 ```javascript
 {
   "id": 297689,
