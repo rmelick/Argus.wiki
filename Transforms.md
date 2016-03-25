@@ -13,7 +13,7 @@ ABOVE(<time_series>[,<time_series>]*,<limit>)
 
 ##### Example 1: 
 ```java
-ABOVE(-1d:scope:metric:avg:4h-avg,$0.5,$avg)
+ABOVE(-1d:scope:metric:avg:4h-avg, $0.5, $avg)
 ```
 Input
 ```javascript
@@ -39,7 +39,7 @@ Output
 
 ##### Example 2: 
 ```java
-ABOVE(-1d:scope:metric:avg:4h-avg,$0.5)
+ABOVE(-1d:scope:metric:avg:4h-avg, $0.5)
 ```
 Input
 ```javascript
@@ -78,7 +78,7 @@ Output
 
 ##### Example 3:
 ```java
-ABOVE(-1d:scope:metric:avg:4h-avg,$0.5,recent)
+ABOVE(-1d:scope:metric:avg:4h-avg, $0.5, $recent)
 ```
 Input
 ```javascript
