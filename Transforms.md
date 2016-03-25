@@ -11,12 +11,9 @@ ABOVE(<time_series>[,<time_series>]*,<limit>,<type>)
 ABOVE(<time_series>[,<time_series>]*,<limit>)
 ```
 
-##### Example 1: 
-```java
-ABOVE(-1d:scope:metric:avg:4h-avg, $0.5, $avg)
-```
-Input
+##### `Example 1: ABOVE(-1d:scope:metric:avg:4h-avg, $0.5, $avg)`
 ```javascript
+Input:
 {
   "scope": "scope",
   "metric": "metric",
@@ -31,18 +28,14 @@ Input
     "1444449600000": "0"
   }
 }
-```
-Output
-```javascript 
+
+Output:
 []
 ```
 
-##### Example 2: 
-```java
-ABOVE(-1d:scope:metric:avg:4h-avg, $0.5)
-```
-Input
+##### 'Example 2: ABOVE(-1d:scope:metric:avg:4h-avg, $0.5)`
 ```javascript
+Input:
 {
   "scope": "scope",
   "metric": "metric",
@@ -57,9 +50,8 @@ Input
     "1444449600000": "1"
   }
 }
-```
-Output
-```javascript
+
+Output:
 {
   "scope": "scope",
   "metric": "metric",
@@ -76,12 +68,9 @@ Output
 }
 ```
 
-##### Example 3:
-```java
-ABOVE(-1d:scope:metric:avg:4h-avg, $0.5, $recent)
-```
-Input
+##### `Example 3: ABOVE(-1d:scope:metric:avg:4h-avg, $0.5, $recent)`
 ```javascript
+Input:
 {
   "scope": "scope",
   "metric": "metric",
@@ -96,9 +85,8 @@ Input
     "1444449600000": "1"
   }
 }
-```
-Output
-```javascript
+
+Output:
 {
   "scope": "scope",
   "metric": "metric",
