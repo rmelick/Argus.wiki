@@ -18,6 +18,8 @@ The Notification object encapsulates information about the notification that sho
 | triggerIds | bigint[] | The set of unique IDs of triggers with which the notification is associated.
 | alertId | bigint | The unique ID of the alert with which the trigger is associated.
 
+#### Example Notification Entity:
+
 ```javascript
 {
   "id": 297690,
