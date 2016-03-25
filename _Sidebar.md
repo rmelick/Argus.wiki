@@ -3,7 +3,7 @@
 * [Architecture](Architecture)
 * [Configuration](Configuration)
 * [User Guide](User Guide)
-* [Data Model](Alert)
+* [Data Model](Data Model)
   * [Alert](Alert)
   * [Audit](Audit)
   * [Credentials](Credentials)
