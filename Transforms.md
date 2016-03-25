@@ -3,13 +3,13 @@ Metric query grammar includes a wide variety of utility transforms.  These trans
 
 In the syntax examples in this reference a, the <time_series> token represents the result of either a <time_series> or a <transform>.  All metric queries and transforms are multiple input multiple output, however they may return one or more time series in the result set, depending on the behaviour of specific transforms.
 
-* [ABOVE](#1-ABOVE)
-* [ABSOLUTE](#2-ABSOLUTE)
-* [ALIAS](ALIAS)
-* [AVERAGE](AVERAGE)
-* [BELOW](BELOW)
-* [COUNT](COUNT)
-* [CULL_ABOVE](CULL_ABOVE)
+* [ABOVE](#1-above)
+* [ABSOLUTE](#2-absolute)
+* [ALIAS](#3-alias)
+* [AVERAGE](#4-average)
+* [BELOW](#5-below)
+* [COUNT](#6-count)
+* [CULL_ABOVE](#7-cull_above)
 * [CULL_BELOW](CULL_BELOW)
 * [DERIVATIVE](DERIVATIVE)
 * [DEVIATION](DEVIATION)
