@@ -9,7 +9,7 @@ An alert object encapsulates information used to evaluate time-series for variou
 | createdDate |long | Timestamp at which the alert was created
 | modifiedById | bigint | ID of the principal who last modified the alert
 | modifiedDate | long | Timestamp at which the alert was last modified
-| name | string | Alert name.
+| name | string | Alert name
 | expression | string | Metric expression to evaluate trigger conditions
 | cronEntry | string | CRON schedule with which to evaluate the alert
 | enabled | boolean | Enabled for evaluation
