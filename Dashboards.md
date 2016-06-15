@@ -1,6 +1,7 @@
 [User Guide](User Guide)
 
 #Working With Dashboards 
+Dashboard content is specific to the visualization framework being used to render the dashboard. 
 
 ##Dashboard Structure
 A dashboard includes the end date, ID, name, owner, metric, scope, shared, start date, and tags.     
