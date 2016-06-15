@@ -72,14 +72,16 @@ A notification defines how you are notified when a trigger fires. You can associ
 The notification is created with default data.
 3. Click the **Triggers** button to display all triggers.
 4. Select the triggers to associate with the notification by selecting their’ IDs.
-    
+      
 
 Metrics to [Annotate](Annotations) is a comma-separated list of metric expressions. When a notification is sent, an annotation is created. You can retrieve annotations via a REST endpoint or view them on a dashboard.    
 
-Cooldown Mills defines the time period in milliseconds when the notification is not sent.     
+Cooldown Mills defines the time period in milliseconds when the notification is not sent. No further notifications are sent for the notification until it comes off of cooldown. The cooldown expiration is a read only field. 
 
 
 Argus supports the following notifiers: 
-
 * Audit notifier writes the notification to the Argus database. Subscription fields are left blank.
-* Email notifier sends an email to subscribers whose email addresses are mentioned in the Subscriptions field. The subscription field contains a comma-separated list of email addresses.
+ * `com.salesforce.perfeng.argus.service.alert.notifier.EmailNotifier`
+* Email notifier sends an email to subscribers whose email addresses are mentioned in the Subscriptions field. The subscription field contains a comma-separated list of email addresses. 
+ * `com.salesforce.perfeng.argus.service.alert.notifier.AuditNotifier`
+ 
