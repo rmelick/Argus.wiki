@@ -1,7 +1,7 @@
 [User Guide](User Guide)
 
 #Working With Dashboards 
-Dashboard content is specific to the visualization framework being used to render the dashboard. 
+Dashboard content is specific to the visualization framework being used to render the dashboard. Argus web services do not support rendering of metric data or dashboards.
 
 ##Dashboard Structure
 A dashboard includes the end date, ID, name, owner, metric, scope, shared, start date, and tags.     
