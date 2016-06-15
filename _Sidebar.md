@@ -1,7 +1,6 @@
 * [Home](Home)
 * [Getting Started](Getting Started)
 * [Architecture](Architecture)
-* [Configuration](Configuration)
 * [User Guide](User Guide)
 * [Data Model](Data Model)
   * [Alert](Alert)
