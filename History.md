@@ -1,18 +1,19 @@
-### History
+[User Guide](User Guide) | [Data Model](Data Model)
+***
 
-The History object encapsulates runtime information for data model objects that can be evaluated in some way.  For example, an alert.
+The history object encapsulates runtime information for data model objects that can be evaluated in some way. For example, an alert.
 
-| Name | Type | Description 
+| Field Name | Type | Description 
 | --- | --- | ---
-| id | bigint | The unique ID of the history object. 
-| createdDate | long | The epoch timestamp at which the history was created. 
-| message | string | The informational message associated with the history object. 
-| entityId | bigint | The unique ID of the data object with which the history entry is associated. 
-| jobStatus | string | The status of the object evaluation. 
-| waitTime | long | The time in milliseconds the object was waiting to be evaluated. 
-| executionTime | long | The time in milliseconds taken to evaluate the object. 
+| id | bigint | ID of the history object 
+| createdDate | long | Timestamp at which the history was created 
+| message | string | Message associated with the history object 
+| entityId | bigint | ID of the data object associated with the history entry 
+| jobStatus | string | Object evaluation status 
+| waitTime | long | Time period in milliseconds the object is waiting to be evaluated 
+| executionTime | long | Time period in milliseconds taken to evaluate the object 
 
-#### Example History Entity:
+###### Example: History Entity
 
 ```javascript
 {
