@@ -6,6 +6,7 @@
   * [Annotations](Annotations)
   * [Dashboards](Dashboards)    
   * [Metrics](Metrics)
+  * [Namespaces](Namespaces)
 * [Data Model](Data Model)
   * [Alert](Alert)
   * [Audit](Audit)
