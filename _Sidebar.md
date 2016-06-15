@@ -5,6 +5,7 @@
   * [Alerts](Alerts)     
   * [Annotations](Annotations)
   * [Dashboards](Dashboards)    
+  * [Metrics](Metrics)
 * [Data Model](Data Model)
   * [Alert](Alert)
   * [Audit](Audit)
