@@ -2,6 +2,7 @@
 * [Getting Started](Getting Started)
 * [Architecture](Architecture)
 * [User Guide](User Guide)
+  *[Alerts](Alerts)
 * [Data Model](Data Model)
   * [Alert](Alert)
   * [Audit](Audit)
