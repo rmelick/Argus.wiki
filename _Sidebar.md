@@ -1,6 +1,8 @@
 [Home](Home)     
 [Getting Started](Getting Started)     
-[Architecture](Architecture)     
+[Architecture](Architecture)  
+[Contributing](Contributing)        
+[FAQ](FAQ)        
 ##[User Guide](User Guide)     
 [Alerts](Alerts)         
 [Annotations](Annotations)     
@@ -23,5 +25,4 @@
 [Transforms](Transforms)     
 [Web Service API](Web Service API)     
 [Administration](Administration)     
-[Contributing](Contributing)    
-[FAQ](FAQ)     
+     
