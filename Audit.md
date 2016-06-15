@@ -1,15 +1,16 @@
-### Audit
+[User Guide](User Guide) | [Data Model](Data Model)
+***
 
-The Audit object encapsulates change information for data model objects.
+An audit object encapsulates change information for data model objects.
 
-| Name | Type | Description
+| Field Name | Type | Description
 | --- | --- | ---
-| id | bigint | The unique ID of the audit object.
-| createdDate | long | The epoch timestamp at which the alert was created.
-| message | string | The informational message assocuated with the audit object.
-| entityId | bigint | The unique ID of the data object with which the audit entry is associated.
+| id | bigint | ID of the audit object
+| createdDate | long | Timestamp at which the alert was created
+| message | string | Message associated with the audit object
+| entityId | bigint | ID of the data object with which the audit entry is associated
 
-#### Audit Entity Example:
+###### Example: Audit Entity
 
 ```javascript
 {
