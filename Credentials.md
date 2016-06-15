@@ -1,13 +1,14 @@
-### Credentials
+[User Guide](user Guide) | [Data Model](Data Model)
+***
 
-The Credentials object encapsulates principal login information used to authenticate.
+Credentials object encapsulates principal login information used to authenticate.
 
-| Name | Type | Description
+| Field Name | Type | Description
 | --- | --- | ---
-| username | string | The username with which to authenticate.
-| password | string | The password with which to authenticate.
+| username | string | Username with which to authenticate
+| password | string | Password with which to authenticate
 
-#### Example Credentials Entity: 
+###### Example: Credentials Entity 
 
 ```javascript
 {
