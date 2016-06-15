@@ -1,23 +1,24 @@
-### Trigger
+[User Guide](User Guide) | [Data Model](Data Model)
+***
 
-The Trigger object encapsulates information about alert conditions for which to send notification.
+The trigger object encapsulates information about alert conditions from which to send a notification.
 
-| Name | Type | Description
+| Field Name | Type | Description
 | --- | --- | ---
-| id | bigint | The unique ID of the trigger object.
-| createdById | bigint | The unique ID of the principal who created the trigger.
-| createdDate | long | The epoch timestamp at which the trigger was created.
-| modifiedById | bigint | The unique ID of the principal who last modified the trigger.
-| modifiedDate | long | The epoch timestamp at which the trigger was last modified.
-| type | string | The trigger comparison operator.  One of GREATER_THAN, GREATER_THAN_OR_EQ, LESS_THAN, LESS_THAN_OR_EQ, EQUAL, NOT_EQUAL, BETWEEN or NOT_BETWEEN.
-| name | string | The name of the trigger
-| threshold | double | The primary threshold operand for the comparison.
-| secondaryThreshold | double | The secondary threshold operand for the BETWEEN and NOT_BETWEEN operators.
-| inertia | long | The number of milliseconds for which the condition must be satisfied before the trigger is fired.
-| alertId | bigint | The unique ID of the alert with which the trigger is associated.
-| notificationIds | bigint[] | The set of unique IDs of notifications with which the trigger is associated.
+| id | bigint | ID of the trigger object
+| createdById | bigint | ID of the principal who created the trigger
+| createdDate | long | Timestamp at which the trigger was created
+| modifiedById | bigint | ID of the principal who last modified the trigger
+| modifiedDate | long | Timestamp at which the trigger was last modified
+| type | string | Trigger comparison operator     
+| name | string | Trigger name
+| threshold | double | Operand for the comparison
+| secondaryThreshold | double | Operand for the BETWEEN and NOT_BETWEEN operators
+| inertia | long | Number of milliseconds for which the condition must be satisfied before the trigger is fired
+| alertId | bigint | Alert ID that the trigger is associated
+| notificationIds | bigint[] | Notification IDs that the trigger is associated
 
-#### Example Trigger Entity:
+###### Example: Trigger Entity
 ```javascript
 {
   "id": 297689,
