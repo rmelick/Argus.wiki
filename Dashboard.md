@@ -1,21 +1,22 @@
-### Dashboard
+[User Guide](User Guide) | [Data Model](Data Model)
+***
 
-The dashboard object encapsulates information that can be used by a visualization framework to render a dashboard.  The dashboard content is specific to the visualization framework.  Argus web services do not support rendering of metric data or dashboards.
+The dashboard object encapsulates information that is used by a visualization framework to render a dashboard. The dashboard content is specific to the visualization framework. Argus web services do not support rendering of metric data or dashboards.
 
-| Name | Type | Description 
+| Field Name | Type | Description 
 | --- | --- | ---
-| id | bigint | The unique ID of the dashboard object. 
-| createdById | bigint | The unique ID of the principal who created the dashboard. 
-| createdDate | long | The epoch timestamp at which the dashboard was created. 
-| modifiedById | bigint | The unique ID of the principal who last modified the dashboard. 
-| modifiedDate | long | The epoch timestamp at which the dashboard was last modified. 
-| name | string | The name of the dashboard. 
-| content | string | The content of the dashboard.  The content is specific to the visualization framework being used to render the dashboard. 
-| ownerName | string | The name of the principal owner of the dashboard. 
-| shared | boolean | Indicates if the dashboard is visible by other users. 
-| description | string | A brief description of the dashboard. 
+| id | bigint | ID of the dashboard object 
+| createdById | bigint | ID of the principal who created the dashboard
+| createdDate | long | Timestamp at which the dashboard was created 
+| modifiedById | bigint | ID of the principal who last modified the dashboard 
+| modifiedDate | long | Timestamp at which the dashboard was last modified 
+| name | string | Dashboard name 
+| content | string | Content of the dashboard
+| ownerName | string | Name of the principal owner of the dashboard 
+| shared | boolean | Indicates if the dashboard is visible by other users 
+| description | string | Dashboard description
 
-#### Example Dashboard Entity:
+###### Example: Dashboard Entity
 
 ```javascript
 {
