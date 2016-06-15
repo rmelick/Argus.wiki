@@ -81,7 +81,6 @@ Cooldown Mills defines the time period in milliseconds when the notification is 
 
 Argus supports the following notifiers: 
 * Audit notifier writes the notification to the Argus database. Subscription fields are left blank.
- * `com.salesforce.perfeng.argus.service.alert.notifier.EmailNotifier`
 * Email notifier sends an email to subscribers whose email addresses are mentioned in the Subscriptions field. The subscription field contains a comma-separated list of email addresses. 
- * `com.salesforce.perfeng.argus.service.alert.notifier.AuditNotifier`
+
  
