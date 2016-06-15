@@ -23,6 +23,5 @@
   * [User](User)     
 
 [Transforms](Transforms)     
-[Web Service API](Web Service API)     
-[Administration](Administration)     
+[Web Service API](Web Service API)         
      
