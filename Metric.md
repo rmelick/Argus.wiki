@@ -1,14 +1,15 @@
-### Metric
+[User Guide](User Guide) | [Data Model](Data Model)
+***
 
-| Name | Type | Description 
+| Field Name | Type | Description 
 | --- | --- | ---
-| scope | string | The scope of the metric. 
-| metric | string | The name of the time series metric. 
-| tags | map\<string,string\> | A map of tag key value pairs for the metric. 
-| namespace | string | The namespace for the metric.  If null, then the metric belongs to the global namespace. 
-| datapoints | map\<long,string\> | A map of epoch timestamps and their corresponding metric values.
+| scope | string | Scope of the metric object 
+| metric | string | Name of the time-series metric 
+| tags | map\<string,string\> | Additional information in the form of tag-key value pairs 
+| namespace | string | Namespace for the metric
+| datapoints | map\<long,string\> | Timestamps and their corresponding metric values
 
-#### Example Metric Entity:
+###### Example: Metric Entity
 
 ```javascript
 {
