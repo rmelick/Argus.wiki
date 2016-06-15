@@ -1,21 +1,22 @@
-### User
+[User Guide](User Guide) | [Data Model](Data Model)
+***
 
-The User object encapsulates information about a principal user.
+A user object encapsulates information about a principal user.
 
-| Name | Type | Description 
+| Field Name | Type | Description 
 | --- | --- | ---
-| id | bigint | The unique ID of the user object. 
-| createdById | bigint | The unique ID of the principal who created the user. 
-| createdDate | long | The epoch timestamp at which the user was created. 
-| modifiedById | bigint | The unique ID of the principal who last modified the user. 
-| modifiedDate | long | The epoch timestamp at which the user was last modified. 
-| userName | string | The username of the principal. 
-| email | string | The email address of the principal. 
-| preferences | map\<preference,string\> | A map of key value preferences. 
-| ownedDashboards | bigint[] | A list of unique dashboard IDs that belong to the user. 
-| privileged | boolean | Indicates if the user is authorized to perform privileged actions. This is a read only field. 
+| id | bigint | ID of the user object 
+| createdById | bigint | ID of the principal who created the user 
+| createdDate | long | Timestamp at which the user was created 
+| modifiedById | bigint | ID of the principal who last modified the user 
+| modifiedDate | long | Timestamp at which the user was last modified 
+| userName | string | Username of the principal
+| email | string | Email address of the principal 
+| preferences | map\<preference,string\> | Key-value preferences 
+| ownedDashboards | bigint[] | Dashboard IDs that belong to the user 
+| privileged | boolean | Authorized to perform privileged actions
 
-#### Example User Entity:
+###### Example: User Entity
 
 ```javascript
 {
