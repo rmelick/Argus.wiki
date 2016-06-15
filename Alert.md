@@ -1,24 +1,24 @@
 [User Guide](User Guide) | [Data Model](Data Model)
 ***
-The Alert object encapsulates information used to evaluate time series for various triggering conditions and to send notification.
+An alert object encapsulates information used to evaluate time-series for various triggering conditions and to send notification.
 
-| Name | Type | Description
+| Field Name | Type | Description
 | --- | --- | --- 
-| id | bigint | The unique ID of the alert object.
-| createdById | bigint | The unique ID of the principal who created the alert.
-| createdDate |long | The epoch timestamp at which the alert was created.
-| modifiedById | bigint | The unique ID of the principal who last modified the alert.
-| modifiedDate | long | The epoch timestamp at which the alert was last modified.
-| name | string | The name of the alert.
-| expression | string | The metric expression to evaluate trigger conditions against.
-| cronEntry | string | The CRON schedule with which to evaluate the alert.
-| enabled | boolean | Indicates whether the alert is enabled for evaluation.
-| missingDataNotificationEnabled | boolean | Indicates whether the owner should be notified if the metric expression to evaluate doesn’t contain any data.  This type | of notification cannot be put on cooldown.
-| notificationIds | bigint[] | The unique IDs of the notification objects associated with this alert.
-| triggerIds | bigint[] | The unique IDs of the trigger objects associated with this alert.
-| ownerName | string | The name of the owner of the alert.
+| id | bigint | ID of the alert object
+| createdById | bigint | ID of the principal who created the alert
+| createdDate |long | Timestamp at which the alert was created
+| modifiedById | bigint | ID of the principal who last modified the alert
+| modifiedDate | long | Timestamp at which the alert was last modified
+| name | string | Alert name.
+| expression | string | Metric expression to evaluate trigger conditions
+| cronEntry | string | CRON schedule with which to evaluate the alert
+| enabled | boolean | Enabled for evaluation
+| missingDataNotificationEnabled | boolean | Metric expression notification     
+| notificationIds | bigint[] | Notification objects associated with the alert
+| triggerIds | bigint[] | Trigger objects associated with the alert
+| ownerName | string | Alert owner
 
-#### Example Alert Entity:
+###### Example: Alert Entity
 ```javascript
 {
   "id": 100868,
