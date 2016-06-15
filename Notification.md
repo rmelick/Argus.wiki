@@ -1,24 +1,26 @@
-### Notification
+[User Guide](User Guide) | [Data Model](Data Model)
+***
 
-The Notification object encapsulates information about the notification that should be sent when an alert is triggered.
+A notification object encapsulates information about the notification that is sent when an alert is triggered.
 
-| Name | Type | Description
+| Field Name | Type | Description
 | --- | --- | ---
-| id | bigint | The unique ID of the notification object.
-| createdById | bigint | The unique ID of the principal who created the notification.
-| createdDate | long | The epoch timestamp at which the notification was created.
-| modifiedById | bigint | The unique ID of the principal who last modified the notification.
-| modifiedDate | long | The epoch timestamp at which the notification was last modified.
-| name | string | The name of the notification
-| notifierName | string | The fully qualified class name of the notifier type.  One of “com.salesforce.perfeng.argus.service.alert.notifier.EmailNotifier” or “com.salesforce.perfeng.argus.service.alert.notifier.AuditNotifier”
-| subscriptions | string[] | The list of subscribers to the alert.  The format of this data is specific to the type of notifier.
-| metricsToAnnotate | string | The list of metric identifiers, including the aggregator, upon which an annotation for the triggering event will be created.
-| cooldownPeriod | long | The number of milliseconds for which the notification will be put on cooldown after a notification will be sent.  No further notifications will be sent for the notification until it comes off of cooldown.
-| cooldownExpiration | long | The epoch timestamp at which the notification will come off of cooldown or -1 if the notification is not on cooldown.  This is a read only field.
-| triggerIds | bigint[] | The set of unique IDs of triggers with which the notification is associated.
-| alertId | bigint | The unique ID of the alert with which the trigger is associated.
+| id | bigint | ID of the notification object
+| createdById | bigint | ID of the principal who created the notification
+| createdDate | long | Timestamp at which the notification was created
+| modifiedById | bigint | ID of the principal who last modified the notification
+| modifiedDate | long | Timestamp at which the notification was last modified
+| name | string | Notification name
+| notifierName | string | Class name of the notifier type  
+| subscriptions | string[] | Subscribers to the alert  
+| metricsToAnnotate | string | Metric identifiers
+| cooldownPeriod | long | Time period in milliseconds when the notification is not sent   
+| cooldownExpiration | long | Timestamp at which the notification comes off of cooldown or -1 if the notification is not on cooldown
+| triggerIds | bigint[] | Trigger IDs associated with the notification
+| alertId | bigint | Alert ID associated with the trigger
 
-#### Example Notification Entity:
+
+###### Example: Notification Entity
 
 ```javascript
 {
