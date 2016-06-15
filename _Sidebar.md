@@ -4,6 +4,7 @@
 * [User Guide](User Guide)     
   * [Alerts](Alerts)     
   * [Annotations](Annotations)
+  * [Dashboards](Dashboards)    
 * [Data Model](Data Model)
   * [Alert](Alert)
   * [Audit](Audit)
