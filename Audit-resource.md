@@ -1,4 +1,4 @@
-[User Guide](User Guide) | 
+[User Guide](User Guide) | [Web Service API](Web Service API)
 ***
 
 #Web API Audit Endpoints    
