@@ -1,3 +1,5 @@
+![Argus ](http://i.imgur.com/Lrxunkr.jpg)
+======
 [Home](Home)     
 [Getting Started](Getting Started)     
 [Architecture](Architecture)  
