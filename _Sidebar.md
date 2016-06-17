@@ -1,10 +1,8 @@
 ![Argus ](http://i.imgur.com/Lrxunkr.jpg)
 ======
 [Home](Home)     
-[Getting Started](Getting Started)     
-[Architecture](Architecture)  
-[Contributing](Contributing)        
-[FAQ](FAQ)        
+[Getting Started](Getting Started)      
+[Contributing](Contributing)             
 ##[User Guide](User Guide)     
 [Alerts](Alerts)         
 [Annotations](Annotations)     
