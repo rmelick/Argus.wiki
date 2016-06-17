@@ -1,4 +1,5 @@
 [User Guide](User guide)
+***
 
 #Working With Annotations
 Annotations are objects associated with a timestamp and, optionally, a time series. Annotations are used for recording an event, which can be used to link a time series to an external event.     
