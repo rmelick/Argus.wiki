@@ -1,4 +1,5 @@
 [User Guide](User Guide)
+***
 
 #Working With Dashboards 
 Dashboard content is specific to the visualization framework being used to render the dashboard. Argus web services do not support rendering of metric data or dashboards.
