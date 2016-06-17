@@ -5,7 +5,6 @@ Metric query grammar includes a wide variety of utility transforms. Transforms c
 
 In the syntax examples, the <time_series> token represents the result of either a <time_series> or a <transform>. All metric queries and transforms are multiple input and multiple output, however they return one or more time-series in the result set, depending on the behaviour of specific transforms.
 
-##Transforms
 
 |Transforms     | Description    |
 |---|---|
