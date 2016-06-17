@@ -1,5 +1,5 @@
 [Getting Started](getting Started)
-
+***
 
 #Argus User Interface
 This guide aims to be the authoritative resource on how to work with the Argus user interface.
