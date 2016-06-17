@@ -26,4 +26,3 @@
 
 [Transforms](Transforms)     
 [Web Service API](Web Service API)         
-  * [/alerts](Alert References)
