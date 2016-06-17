@@ -1,4 +1,5 @@
 [User Guide](User Guide)
+***
 
 #Working With Namespaces
 Namespaces are used to segregate groups of metrics. 
