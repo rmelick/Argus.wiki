@@ -1,3 +1,6 @@
+[Home](Home)
+***
+
 Argus is a highly scalable, time-series monitoring and alerting system. It stores metric data as time-series and event data in the form of annotations. You can apply its extensible query language and huge set of transforms to raw metric data. Currently, you can evaluated alerts that are configured with triggers and notifications. 
 
 # Set Up Argus
