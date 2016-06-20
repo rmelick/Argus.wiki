@@ -82,11 +82,13 @@ If everything went well, the build process created a target directory under each
 ## Configure Argus
 Argus uses several different services, and some services have more than one implementation. Configuring Argus is dynamic—switching from one implementation of a service to another does not require rebuilding the source.    
 
-1. On system startup, Argus loads configuration properties from files specified by the following two properties, passed as virtual machine arguments. Neither property is required, but if both of properties are skipped, the default configuration is used:    
+1. On system startup, Argus loads configuration properties from files specified by the following two properties, passed as virtual machine arguments. Neither property is required, but if both of the properties are skipped, the default configuration is used:    
     * `argus.config.private.location`     
-    * `argus.config.public.location`     
-2. Properties from public location override the properties from private location.    
-3. Argus properties are broken into two parts.
+    * `argus.config.public.location`  
+   
+> **NOTE**: Properties from public location override the properties from private location.   
+  
+[2](). Argus properties are broken into two parts.
    * Root level—Properties specifying the concrete implementations that Argus services are configured with and certain properties that are common to all services.
    * Service level—Properties that can be grouped in a single file for a particular service. The service file can then be referenced in the root properties. Alternatively, you can create one file for each service. We use the latter approach for clarity.
  
