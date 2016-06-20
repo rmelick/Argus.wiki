@@ -1,7 +1,7 @@
 [User Guide](User Guide)
 ***
 
-Metric query grammar includes a wide variety of utility transforms. Transforms can take time-series data as input either as the result of a metric query or of another transform. Transforms can also require constants as parameters. Constant values are specified by a $ prefix.
+Metric query grammar includes a wide variety of utility transforms. Transforms take time-series data as the result of a metric query or of another transform. Transforms can also require constants as parameters. Constant values are specified by a $ prefix.
 
 In the syntax examples, the <time_series> token represents the result of either a <time_series> or a <transform>. All metric queries and transforms are multiple input and multiple output, however they return one or more time-series in the result set, depending on the behaviour of specific transforms.
 
