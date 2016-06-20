@@ -35,7 +35,7 @@ After all these components are up and running, it’s time to download, build, c
  * **ArgusWebServices** - Contains RESTFul services that wrap the core services and expose them to users as web service endpoints. 
  * **argus-build.properties**—Properties that are used for configuring the build of Argus and specifying the runtime configuration for integration tests. The required properties start with build.*. Optionally, you can set any other Argus runtime configuration to wire up Argus to systems required to run the integration tests.      
 
-#####Example configuration file:      
+#####Example: Configuration file      
 ```java
 /* 
 The persistence unit definition. Here we’re using in memory derby. 
