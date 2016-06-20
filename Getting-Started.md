@@ -72,9 +72,10 @@ service.property.tsdb.endpoint.write=http://tsdbwriteendpoint:4477
    
 #####Example:           
 [[images/mvn_install_success.png]]     	
-If everything went well, the build process created a target directory under each previously mentioned project (except for ArgusWeb). The following components are required.     
-    * ArgusWebServices/target/argus-webservices-version-SNAPSHOT.war
-    * ArgusClient/target/argus-client-version-SNAPSHOT-jar-with-dependencies.jar
+If everything went well, the build process created a target directory under each previously mentioned project (except for ArgusWeb). The following components are required.      
+  
+   * `ArgusWebServices/target/argus-webservices-version-SNAPSHOT.war`
+   * `ArgusClient/target/argus-client-version-SNAPSHOT-jar-with-dependencies.jar`
 
 [5](). Before you deploy the .war file, (configure Argus) to use the different services previously mentioned.      
     
