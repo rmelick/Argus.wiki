@@ -29,7 +29,7 @@ After all these components are up and running, it’s time to download, build, c
 [[images/git_clone.png]]     
 2. Go to the Argus directory and list all the files.     
 [[images/all_dirs.png]]     
- * **ArgusClient**—We talk about ArgusClient in detail at a later point.
+ * **ArgusClient**— Command line distributed execution client used to perform asynchronous operations.
  * **ArgusCore**—Core directory that contains all the business services.     
  * **ArgusWeb**— Argus stock UI embraces a complete service-oriented architecture. The UI contains static JS, CSS, and HTML5 that eventually call into the web service endpoints.           
  * **ArgusWebServices** - Contains RESTFul services that wrap the core services and expose them to users as web service endpoints. 
