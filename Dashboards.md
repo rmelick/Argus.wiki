@@ -31,8 +31,13 @@ You must be logged in as a user with appropriate permissions to delete a dashboa
 
 ##Custom tags available for Dashboard content
 \<ag-dashboard/\>
+
 \<ag-chart/\>
+
 \<ag-table/\>
+
 \<ag-option/\>
+
 \<ag-metric/\>
+
 \<ag-flags/\>
