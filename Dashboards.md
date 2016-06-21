@@ -9,9 +9,9 @@ A dashboard includes the end date, ID, name, owner, metric, scope, shared, start
 
 | Component | Description 
 | --- | ---
-| Id | ID of the dashboard object 
+| Id | ID of the Dashboard 
 | Name | Dashboard name 
-| Content | Content of the dashboard
+| Content | Content of the Dashboard
 | Owner | Dashboard Owner 
 | Shared | Indicates if the dashboard is visible by other users 
 | Description | Dashboard description
