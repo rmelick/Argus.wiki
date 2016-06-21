@@ -27,4 +27,12 @@ To modify an existing dashboard, search for the ID number, dashboard name, descr
 3. Modify the dashboard and click **Save**.    
 
 ##Delete a Dashboard
-You must be logged in as a user with appropriate permissions to delete a dashboard. Select the dashboard from the dashboard list, and click **Delete**.     
+You must be logged in as a user with appropriate permissions to delete a dashboard. Select the dashboard from the dashboard list, and click **Delete**. 
+
+##Custom tags available for Dashboard content
+<ag-dashboard/>
+<ag-chart/>
+<ag-table/>
+<ag-option/>
+<ag-metric/>
+<ag-flags/>
