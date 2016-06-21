@@ -22,7 +22,7 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|expression   |list   |A list of annotations.   |
+|expression   |list   |Annotation list   |
    
 
 **Example Response Body**    
