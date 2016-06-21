@@ -6,23 +6,23 @@ Provides methods to retrieve the audit trail history for an Argus object. Audit 
 
 |Endpoint   |Method   |Description   |
 |---|---|---|
-|[/management/administratorprivilege](#administrative-privileges)   |PUT   |Grants administrative privileges.   |
-|[/management/cleanuprecords](#clean-up-records)   |PUT  |Cleans up records marked for deletion and orphan records.   |   
-|[/management/disablemonitorcountercollection](#disable-system-monitoring)   |PUT  |Disables Argus system monitoring.   |   
-|[/management/disablescheduling}](#disable-scheduling)  |PUT  |Disables collection and alert evaluation scheduling.    |     
-|[/management/disablewarden](#disable-warden)   |PUT   |Disables warden.   |
-|[/management/enablemonitorcountercollection](#enable-monitoring)   |PUT   |Enables Argus system monitoring.   |
-|[/management/enablescheduling](#enable-scheduling)   |PUT   |Enables collection and alert evaluation scheduling.   |
-|[/management/enablewarden](#enable-warden)   |PUT   |Enables warden.   |
-|[/management/reinstateuser](#reinstate-users)   |PUT   |Reinstates a suspended user.   |     
-|[/management/resetcustomecounters](#reset-custom-counters)   |PUT   |Resets Argus system monitoring custom counters.   |
-|[/management/resetruntimecounters](#reset-runtime-counters)   |PUT   |Resets Argus system monitoring runtime counters.   |
-|[/management/resetsystemcounters](#reset-system-counters)   |PUT   |Resets Argus system monitoring warden counters.   |
-|[/management/runtimedashboard](#get-a-runtime-dashboard)   |PUT   |Returns the runtime dashboard.   |
-|[/management/systemdashboard](#get-a-system-dashboard)   |PUT   |Returns the system dashboard.   |     
-|[/management/wardendashboard/{username}](#get-a-warden-dashboard-for-a-specific-user)   |PUT   |Returns the warden dashboard for a user.   |
-|[/management/wardensuspensionlevelanddurations](#update-warden-suspensions)   |PUT   |Updates warden infraction level counts and suspension duration.   |
-|[/managementwardenpolicyforuser](#warden-policy-updates)   |PUT   |Updates a warden policy for a user.  |
+|[/management/administratorprivilege](#administrative-privileges)   |PUT   |Grants administrative privileges   |
+|[/management/cleanuprecords](#clean-up-records)   |PUT  |Cleans up records marked for deletion and orphan records   |   
+|[/management/disablemonitorcountercollection](#disable-system-monitoring)   |PUT  |Disables Argus system monitoring   |   
+|[/management/disablescheduling}](#disable-scheduling)  |PUT  |Disables collection and alert evaluation scheduling    |     
+|[/management/disablewarden](#disable-warden)   |PUT   |Disables warden   |
+|[/management/enablemonitorcountercollection](#enable-monitoring)   |PUT   |Enables Argus system monitoring   |
+|[/management/enablescheduling](#enable-scheduling)   |PUT   |Enables collection and alert evaluation scheduling   |
+|[/management/enablewarden](#enable-warden)   |PUT   |Enables warden   |
+|[/management/reinstateuser](#reinstate-users)   |PUT   |Reinstates a suspended user   |     
+|[/management/resetcustomecounters](#reset-custom-counters)   |PUT   |Resets Argus system monitoring custom counters   |
+|[/management/resetruntimecounters](#reset-runtime-counters)   |PUT   |Resets Argus system monitoring runtime counters   |
+|[/management/resetsystemcounters](#reset-system-counters)   |PUT   |Resets Argus system monitoring warden counters   |
+|[/management/runtimedashboard](#get-a-runtime-dashboard)   |PUT   |Returns the runtime dashboard   |
+|[/management/systemdashboard](#get-a-system-dashboard)   |PUT   |Returns the system dashboard   |     
+|[/management/wardendashboard/{username}](#get-a-warden-dashboard-for-a-specific-user)   |PUT   |Returns the warden dashboard for a user   |
+|[/management/wardensuspensionlevelanddurations](#update-warden-suspensions)   |PUT   |Updates warden infraction level counts and suspension duration   |
+|[/managementwardenpolicyforuser](#warden-policy-updates)   |PUT   |Updates a warden policy for a user |
 
 
 
