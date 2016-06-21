@@ -6,28 +6,28 @@ Provides methods to retrieve the audit trail history for an Argus object. Audit 
 
 |Endpoint   |Method   |Description   |
 |---|---|---|
-|[/alerts](#return-an-alert)   |GET   |Returns an alert.   |
-|[/alerts](#create-an-alert)   |POST  |Creates an alert.   |   
-|[/alerts/{alertId}](#get-specific-alerts)   |GET  |Returns an alerts by its ID.   |   
-|[/alerts/{alertId}](#update-specific-alerts)  |PUT  |Updates an alert having the given ID.   |   
-|[/alerts/{alertId}](#delete-alerts)   |DELETE  |Deletes the alert having the given ID along with all its triggers and notifications.   |   
-|[/alerts/{alertId}/notifications](#get-notifications-for-specific-alerts)   |GET   |Returns all notifications for the given alert ID.   |
-|[/alerts/{alertId}/notifications](#create-notifications-for-specific-alerts)   |POST  |Creates new notifications for the given alert ID.   |   
-|[/alerts/{alertId}/notifications](#delete-notifications-for-alerts)   |DELETE  |Deletes all notifications for the given alert ID.    |   
-|[/alerts/{alertId}/notifications/{notificationId}](#get-specific-notifications)   |GET   |Returns a notifications by its ID.   |
-|[/alerts/{alertId}/notifications/{notificationId}](#update-specific-notifications)   |PUT  |Updates a notification having the given notification ID if associated with the given alert ID.   |   
-|[/alerts/{alertId}/notifications/{notificationId}](#delete-specific-notifications)   |DELETE   |Deletes a notification having the given ID if it's associated with the given alert ID.   |
-|[/alerts/{alertId}/notifications/{notificationId}/triggers](#get-riggers-for-specific-notifications)   |GET   |Returns all the triggers for the given notification ID.   |
-|[/alerts/{alertId}/notifications/{notificationId}/triggers](#delete-triggers-from-specific-notifications)   |DELETE   |Disassociates all triggers from the notification having the given notification ID.   |
+|[/alerts](#return-an-alert)   |GET   |Returns an alert   |
+|[/alerts](#create-an-alert)   |POST  |Creates an alert   |   
+|[/alerts/{alertId}](#get-specific-alerts)   |GET  |Returns an alerts by its ID   |   
+|[/alerts/{alertId}](#update-specific-alerts)  |PUT  |Updates an alert having the given ID   |   
+|[/alerts/{alertId}](#delete-alerts)   |DELETE  |Deletes the alert, its triggers, and notifications   |   
+|[/alerts/{alertId}/notifications](#get-notifications-for-specific-alerts)   |GET   |Returns all notifications for the given alert ID   |
+|[/alerts/{alertId}/notifications](#create-notifications-for-specific-alerts)   |POST  |Creates new notifications for the given alert ID   |   
+|[/alerts/{alertId}/notifications](#delete-notifications-for-alerts)   |DELETE  |Deletes all notifications for the given alert ID    |   
+|[/alerts/{alertId}/notifications/{notificationId}](#get-specific-notifications)   |GET   |Returns a notifications by its ID   |
+|[/alerts/{alertId}/notifications/{notificationId}](#update-specific-notifications)   |PUT  |Updates a notification having the given notification ID if associated with the given alert ID   |   
+|[/alerts/{alertId}/notifications/{notificationId}](#delete-specific-notifications)   |DELETE   |Deletes a notification having the given ID if it's associated with the given alert ID   |
+|[/alerts/{alertId}/notifications/{notificationId}/triggers](#get-riggers-for-specific-notifications)   |GET   |Returns all the triggers for the given notification ID   |
+|[/alerts/{alertId}/notifications/{notificationId}/triggers](#delete-triggers-from-specific-notifications)   |DELETE   |Disassociates all triggers from the notification having the given notification ID   |
 |[/alerts/{alertId}/notifications/{notificationID}/triggers/{triggerId}](#get-specific-triggers-for-specific-notifications)   |GET   |Returns a trigger by its ID only if it's associated with the given notification ID.   |    
-|[/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}](#associates)   |POST  |Associates the trigger having the given ID to the given notification ID.  |   
-|[/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}](#disassociate-a-trigger-from-a-notification)   |DELETE  |Disassociates a trigger having the given ID from the given notification ID.   |   
-|[/alerts/{alertId}/triggers](#get-triggers-for-specific-alerts)   |GET  |Returns all triggers for the given alert ID.   |   
-|[/alerts/{alertId}/triggers](#create-new-triggers)   |POST  |Creates new triggers for the given alert ID.   |   
-|[/alerts/{alertId}/triggers](#delete-triggers)   |DELETE  |Deletes all triggers for the given alert ID.    |   
+|[/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}](#associates)   |POST  |Associates the trigger having the given ID to the given notification ID  |   
+|[/alerts/{alertId}/notifications/{notificationId}/triggers/{triggerId}](#disassociate-a-trigger-from-a-notification)   |DELETE  |Disassociates a trigger having the given ID from the given notification ID   |   
+|[/alerts/{alertId}/triggers](#get-triggers-for-specific-alerts)   |GET  |Returns all triggers for the given alert ID   |   
+|[/alerts/{alertId}/triggers](#create-new-triggers)   |POST  |Creates new triggers for the given alert ID   |   
+|[/alerts/{alertId}/triggers](#delete-triggers)   |DELETE  |Deletes all triggers for the given alert ID    |   
 |[/alerts/{alertId}/triggers/{triggerId}](#get-specific-triggers)   |GET  |Returns a trigger by its ID.   |   
-|[/alerts/{alertId}/triggers/{triggerId}](#update-specific-triggers)   |PUT  |Updates a trigger having the given ID if it's associated with the given alert ID.   |   
-|[/alerts/{alertId}/triggers/{triggerId}](#delete-specific-triggers-associated-with-an-alert)   |DELETE  |Deletes a trigger having the given ID and removes any associations with the alert or notifications.   |   
+|[/alerts/{alertId}/triggers/{triggerId}](#update-specific-triggers)   |PUT  |Updates a trigger having the given ID if it's associated with the given alert ID   |   
+|[/alerts/{alertId}/triggers/{triggerId}](#delete-specific-triggers-associated-with-an-alert)   |DELETE  |Deletes a trigger having the given ID and removes any associations with the alert or notifications  |   
 
 
 
