@@ -26,7 +26,7 @@ To modify an existing dashboard, search for the ID number, dashboard name, descr
 2. Click the **Edit** tab.      
 3. Modify the dashboard and click **Save**.   
 
-###Tags 
+###Custom Tags 
 Dashboard templates can have an arbitrary number of HTML tags. You can use any HTML5 tags like divs, table, and list to provide specific functionality. Argus also supports Bootstrap CSS classes for styling. 
 
 Currently, Argus supports line charts, area charts, and tabular charts. We encourage users to add support for other charts to the Argus UI. Here's a list of tags available for dashboard content. 
