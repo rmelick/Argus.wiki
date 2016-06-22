@@ -29,15 +29,18 @@ To modify an existing dashboard, search for the ID number, dashboard name, descr
 ##Delete a Dashboard
 You must be logged in as a user with appropriate permissions to delete a dashboard. Select the dashboard from the dashboard list, and click **Delete**. 
 
-##Custom tags available for Dashboard content
-\<ag-dashboard/\>
+##Custom Tags 
+Dashboard templates can have an arbitrary number of HTML tags. You can use any HTML5 tags like divs, table, and list to provide specific functionality. Argus also supports Bootstrap CSS classes for styling. 
 
-\<ag-chart/\>
+Currently, Argus supports line charts, area charts, and tabular charts. We encourage users to add support for other charts to the Argus UI. Here's a list of tags available for dashboard content. 
 
-\<ag-table/\>
+|Tag|Description|
+|---|---|
+|\<ag-dashboard/\>| Defines the dashboard    |
+|\<ag-chart/\>| Defines a chart of the dashboard|
+|\<ag-table/\>| Defines metric data in a tabular format|
+|\<ag-option/\>| Options for a chart or a table|
+|\<ag-metric/\>| Time-series displayed on a chart or table|
+|\<ag-flags/\>| Defines annotations|
 
-\<ag-option/\>
 
-\<ag-metric/\>
-
-\<ag-flags/\>
