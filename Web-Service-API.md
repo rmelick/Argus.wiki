@@ -30,7 +30,7 @@ All data is received as a JSON object. The Web API [Data Model](Data Model) prov
 | Resource  | Description  | Supported HTTPS Method  | Endpoint  |
 |---|---|---|---|
 |[Alerts](Alerts Resource)   |Provide methods to manipulate alerts   |PUT, POST, GET, DELETE   |/alerts   |
-|[Audit](Audit resource)   |Provides methods to examine audit history information for data objects    |GET   |/audit/   |
+|[Audit](Audit resource)   |Provides methods to examine audit history information for data objects    |GET   |/audit   |
 |[Authentication](Authentication resource)   |Provides methods to authenticate users   |POST, GET   |/auth   |
 |[Annotation](Annotation Resource)   |Provides methods to query annotations   |GET   |/annotations   |
 |[Collection](Collection Resource)   |Provides methods to collect annotation events and metric data   |PUT, POST, GET, DELETE   |/collection   |
