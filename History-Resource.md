@@ -6,8 +6,8 @@ Get the job history for a specific job.
 
 |Endpoint    |Method     |Description|
 |---|---|---|   
-|[/history/job/{jobId}](#job-history)    |GET     |Returns the job history for the given job ID.|     
-|[/history/{id}](#job-id-history)    |GET     |Returns the job history for the given job history ID.|     
+|[/history/job/{jobId}](#job-history)    |GET     |Job history for the given job ID|     
+|[/history/{id}](#job-id-history)    |GET     |Job history for the given job history ID|     
 
 
 ##Job History   
