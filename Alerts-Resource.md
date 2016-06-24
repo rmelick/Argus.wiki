@@ -47,8 +47,8 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertname   |string   |The name of the alert.   |
-|ownername   |string   |The name of the owner of the alert   |   
+|alertname   |string   |Alert name   |
+|ownername   |string   |Owner of the alert   |   
 
 **Example Response Body**    
 
@@ -102,7 +102,7 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |The unique ID of the alert object.   | 
+|alertId   |biginteger   |ID of the alert object   | 
 
 
 ##Update Specific Alerts    
@@ -121,7 +121,7 @@ PUT
 
 |Name   |Type   |Description   |
 |---|---|---|
-|alertId   |biginteger   |The unique ID of the alert object.   | 
+|alertId   |biginteger   |ID of the alert object   | 
 
 **Response Body**   
 |Name   |Type   |Description   |
