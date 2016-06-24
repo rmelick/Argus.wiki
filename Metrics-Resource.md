@@ -6,7 +6,7 @@ Provides methods to perform metric queries using the given expression.
 
 |Endpoint  |Method  |Description  |
 |---|---|---|
-|[/metrics](#metrics)  |GET  |Downloads metric data in CSV format.  |
+|[/metrics](#metrics)  |GET  |Metric data in CSV format  |
 
 
 ##Metrics
