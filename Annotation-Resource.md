@@ -6,11 +6,14 @@ Performs an annotation query using the given expression.
 
 |Endpoint   |Method   |Description   |
 |---|---|---|
-|[/annotations](#/annotations)   |GET  |  |
+|[/annotations](#annotation language)   |GET  |  |
 
 
-##/annotations
+##Annotation Language
 Downloads annotations in CSV format. 
+
+**Resource URL**    
+`/annotations`    
 
 **Available Version**  
 2.0
