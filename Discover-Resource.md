@@ -6,7 +6,7 @@ Discover schema records.
 
 |Endpoint   |Method   |Description   |
 |---|---|---|
-|[/discover/metrics/schemarecords](#discover-metric-schema-records)   |GET   |Name of the dashboard.   |  
+|[/discover/metrics/schemarecords](#discover-metric-schema-records)   |GET   |Dashboard name  |  
   
 
 ##Dsicover Metric Schema Records  
@@ -24,11 +24,11 @@ GET
 
 |Name   |Type   |Description   |      
 |---|---|---|      
-|namespace   |string   |Name of the metric.   |  
-|scope     |string   |The scope of the metric.   |  
-|metric     |string   |Name of the times series metric.   |  
-|tagk     |string   |A map of tag key value pairs for the metric.   |  
-|tagv     |string   |A map of tag key value pairs for the metric.   |  
+|namespace   |string   |Metric name   |  
+|scope     |string   |Scope of the metric   |  
+|metric     |string   |Name of the times-series metric   |  
+|tagk     |string   |Tag-key value pairs for the metric  |  
+|tagv     |string   |Tag-key value pairs for the metric  |  
 |limit     |int   |   |  
 |page     |int   |   |  
 |type     |string    |   |  
