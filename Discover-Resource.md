@@ -26,7 +26,7 @@ GET
 |---|---|---|      
 |namespace   |string   |Metric name   |  
 |scope     |string   |Scope of the metric   |  
-|metric     |string   |Name of the times-series metric   |  
+|metric     |string   |Times-series metric   |  
 |tagk     |string   |Tag-key value pairs for the metric  |  
 |tagv     |string   |Tag-key value pairs for the metric  |  
 |limit     |int   |   |  
