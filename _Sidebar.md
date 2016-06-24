@@ -32,7 +32,7 @@
   * [/discover](Discover Resource)
   * [/history](History Resource)
   * [/management](Management Resource)
-  * [/metrics](Metric Resource)
+  * [/metrics](Metrics Resource)
   * [/namespace](Namespace Resource)
   * [/users](Users Resource)       
 
