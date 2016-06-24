@@ -6,8 +6,8 @@ Provides methods to authenticate users.
 
 |Endpoint   |Method   |Description   |
 |---|---|---|
-|[auth/login](###/authlogin)   |POST   |Authenticates a user session.   |  
-|[auth/logout](###/auth/logout)    |GET   |Terminates a user session.   |     
+|[auth/login](###/authlogin)   |POST   |Authenticates user    |  
+|[auth/logout](###/auth/logout)    |GET   |Terminates user  |     
 
 ##/auth/login    
 Authenticates a user session.   
@@ -22,7 +22,7 @@ POST
 
 |Name   |Type   |Description   |
 |---|---|---|
-|body   |credentials   |The username and password.   |  
+|body   |credentials   |Username and password   |  
 
 **Example Request**    
 `{"username":"abc","password":"xyz"}`
