@@ -6,8 +6,8 @@ Resource for collected annotation and metric data.
 
 |Endpoint   |Method   |Description   |
 |---|---|---|
-|[/collection/annotations](#/collection/annotations)   |POST   |Submits externally collected annotation data.   |
-|[/collection/metrics](#/collection/metrics)   |POST   |Submits externally collected metric data.   |     
+|[/collection/annotations](#/collection/annotations)   |POST   |Externally collected annotation data   |
+|[/collection/metrics](#/collection/metrics)   |POST   |Externally collected metric data   |     
 
 ##/collection/annotations
 Submits externally collected annotation data.   
