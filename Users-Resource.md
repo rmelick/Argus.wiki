@@ -8,13 +8,15 @@ Provides methods for users.
 |---|---|---|
 |[/users](#create-users)  |POST  |Creates a user.  |    
 |[/users/id/{userId}](#)  |GET  |Returns the user having the given Id.  |    
-|[users](#)  |POST  |Creates a user.  |    
-|[users](#)  |POST  |Creates a user.  |       
+|[/users/username/{username}](#username)  |GET  |Returns the user having the given username  |    
+|[/users/{userId}/email](#email)  |PUT  |Update user email  |     
+|[/users/{userId}/privileged](#permissions)|PUT|Grants or revokes privileged permissions|
+|[/users/{userId}/preferences](#preferences)|PUT| User preferences|
 
 ##Create Users
 Creates a new user.     
 
-**Resource URL**
+**Resource URL**     
 `/users`     
 
 **Version Availability**    
@@ -29,7 +31,7 @@ Creates a new user.
 ##User
 Returns the user having the given Id.    
 
-**Resource URL**
+**Resource URL**     
 `/users/id/{userId}`     
 
 **Version Availability**    
@@ -40,3 +42,11 @@ Returns the user having the given Id.
 |Name  |Type  |Description  |   
 |---|---|---|     
 |body   |principaluser   |   |
+
+##Username
+
+##Email
+
+##Priveleges
+
+##Preferences
