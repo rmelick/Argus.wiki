@@ -6,11 +6,11 @@ Provides methods to authenticate users.
 
 |Endpoint   |Method   |Description   |
 |---|---|---|
-|[/dashboards](#get-dashboard-information)   |GET   |Returns all dashboards.   |  
-|[/dashboards](#create-a-dashboard)    |POST   |Create a dashboard.   |      
-|[/dashboards/dashboardId](#get-a-specific-dashboard)   |GET   |Returns a dashboard by its ID.   |  
-|[/dashboards/dashboardId](#update-a-specific-dashboard)    |PUT   |Updates a dashboard having the given ID.   |      
-|[/dashboards/dashboardId](#delete-a-specific-dashboard)   |DELETE   |Deletes the dashboard having the given ID.   |  
+|[/dashboards](#get-dashboard-information)   |GET   |Returns dashboard   |  
+|[/dashboards](#create-a-dashboard)    |POST   |Create dashboard   |      
+|[/dashboards/dashboardId](#get-a-specific-dashboard)   |GET   |Returns a dashboard by its ID   |  
+|[/dashboards/dashboardId](#update-a-specific-dashboard)    |PUT   |Updates a dashboard having the given ID   |      
+|[/dashboards/dashboardId](#delete-a-specific-dashboard)   |DELETE   |Deletes the dashboard having the given ID   |  
 
 ##Get Dashboard Information    
 Returns all dashboards.    
@@ -28,8 +28,8 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|dashboardName   |string   |Name of the dashboard.   |  
-|owner    |string   |The name of the principal owner of the dashboard.   |        
+|dashboardName   |string   |Dashboard name   |  
+|owner    |string   |Principal dashboard owner   |        
 
 
 ##Create a Dashboard    
@@ -48,7 +48,7 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|body   |dashboard   |Name of the dashboard.   |  
+|body   |dashboard   |Dashboard name   |  
 
 **Body Response**   
 
@@ -68,7 +68,7 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|body   |dashboardId   |The unique Id of the dashboard.   |  
+|body   |dashboardId   |Dashboard ID   |  
 
 
 ##Update a Specific Dashboard     
