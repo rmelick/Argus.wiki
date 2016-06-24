@@ -6,20 +6,19 @@ Provides methods to segregate groups of metrics.
 
 |Endpoint|Method|Description|
 |---|---|---|
-|[/namespace](#/namespace)| GET |  Returns namespace owner by username |
-|[/namespace](#/namespace)| POST  |  Creates a new namespace |
+|[/namespace](#/namespace)| GET, POST |  Creates a namespace and returns it by username |
 |[/namespace/{namespaceId}](#/namespace/{namespaceId})| PUT   |  Namespace update |
 |[/namespace/{namespaceId}/users](#/namespace/{namespaceId}/users)|PUT   | Update namespace users  |
 
 ##/namespace
 **Description**      
-Returns the namespace of the owner by username.
+Create a new namespace. Returns the namespace of the owner by username.
 
 **Available Version**      
 2.0
 
 **HTTP Method**     
-GET
+GET, POST
 
 **GET Response Parameters**      
 
