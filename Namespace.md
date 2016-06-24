@@ -5,13 +5,13 @@ A namespace object encapsulates information about a namespace which can be used 
 
 | Field Name | Type | Description 
 | --- | --- | ---
-| id | bigint | ID of the dashboard object 
+| id | bigint | Dashboard object ID 
 | createdById | bigint | ID of the principal who created the dashboard 
-| createdDate | long | Timestamp at which the dashboard was created 
+| createdDate | long | Dashboard creation timestamp 
 | modifiedById | bigint | ID of the principal who last modified the dashboard 
 | modifiedDate | long | Timestamp at which the dashboard was last modified 
 | qualifier | string | Namespace name 
-| usernames | string[] | Users authorized to use the namespace 
+| usernames | string[] | Authorized users 
 
 ###### Example: Namespace Entity
 
