@@ -6,8 +6,8 @@ Provides methods to retrieve the audit trail history for an Argus object. Audit 
 
 |Endpoint   |Method   |Description   |
 |---|---|---|
-|[/audit/{id}](#/audit/{id})       |GET   |Returns the audit trail for a given ID.   |    
-|[/audit/entity/{entityid}](#/audit/entity/{entityid})    |GET   |Returns the audit trails for an entity.    |
+|[/audit/{id}](#/audit/{id})       |GET   |Audit trail for a given ID   |    
+|[/audit/entity/{entityid}](#/audit/entity/{entityid})    |GET   |Audit trails for an entity    |
  
 ##/audit/{id}
 **Description**    
@@ -23,7 +23,7 @@ GET
 
 |Name   |Type   |Description   |
 |---|---|---|
-|id   |biginteger   |The ID name of the audit trail.   |
+|id   |biginteger   |Audit trail ID   |
 
 
 **Example Response Body**    
@@ -53,5 +53,5 @@ GET
  
 |Name   |Type   |Description   |
 |---|---|---|
-|entityid   |biginteger   |The entity for which to retrieve the audit trail.   |
-|limit   |biginteger   |The maximum number of records to return.   |     
+|entityid   |biginteger   |Entity for which to retrieve the audit trail   |
+|limit   |biginteger   |Maximum number of records to return   |     
