@@ -1700,7 +1700,7 @@ For each timestamp in the input range calculate the maximum value across all inp
 MAX(<time_series>[,<time_series>]*)
 ```
 
-#####~Example: MAX(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg)`
+#####`Example: MAX(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg)`
 ```java
 Input:
 [{
@@ -1750,3 +1750,86 @@ Output:
 
 ##MIN
 For each timestamp in the input range calculate the minimum value across all input metrics. 
+```java
+MIN(<time_series>[,<time_series>]*)
+```
+
+#####`Example:MIN(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg)`
+
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "6",
+    "1444392000000": "5",
+    "1444406400000": "4",
+    "1444420800000": "3",
+    "1444435200000": "2",
+    "1444449600000": "1"
+  }
+}]
+
+Output:
+[{
+  "scope": "MIN",
+  "metric": "result",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "3",
+    "1444435200000": "2",
+    "1444449600000": "1"
+  }
+}]
+```
+
+##MOVING
+Evaluates input metics usinf amoging window. The interval soecifiess the wifht of the evaluation window and can be median or avg. If the type parameter is omitted, then the avg is used.
+
+```java
+MOVING(<time_series>[,<time_series>]*,$interval, $type)
+```
+```java
+MOVING(<time_series>[,<time_series>]*,$interval)
+```
+
+#####`Example: MOVING(-1d:scope:metric:avg:4h-max,$6h)`
+
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444622400000": "452.0",
+    "1444636800000": "466.0",
+    "1444651200000": "477.0",
+    "1444665600000": "680.0",
+    "1444680000000": "486.0",
+    "1444694400000": "287.0"
+  }
+}]
+
+Output:
