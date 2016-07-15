@@ -3,7 +3,7 @@
 
 Metric query grammar includes a wide variety of utility transforms. Transforms take time-series data as the result of a metric query or of another transform. Transforms can also require constants as parameters. Constant values are specified by a $ prefix.
 
-In the syntax examples, the <time_series> token represents the result of either a <time_series> or a <transform>. All metric queries and transforms are multiple input and multiple output, however they return one or more time-series in the result set, depending on the behaviour of specific transforms.
+In the syntax examples, the <time_series> token represents the result of either a <time_series> or a <transform>. All metric queries and transforms are multiple input and multiple output, however they return one or more time-series in the result set, depending on the behavior of specific transforms.
 
 
 |Transforms     | Description    |
@@ -11,14 +11,14 @@ In the syntax examples, the <time_series> token represents the result of either 
 |[ABOVE](#above)|Culls all input metrics whose set of data point values, when evaluated, are not above the numerical limit.|
 |[ABSOLUTE](#absolute)|Converts the data point values to their corresponding absolute value.|
 |[ALIAS](#alias)    | Transforms the name one or more metrics. |
-|[AVERAGE](#average)   |Calculates the average of all values at each timestamp.   |
+|[AVERAGE](#average)   |Calculates the average of all values at each time stamp.   |
 |[BELOW](#below)    |Culls all input metrics whose set of data point values are not below the numerical limit. |
 |[CONSECUTIVE](#consecutive)|Returns all data points that are consecutive.|
-|[COUNT](#count)|Calculates a metric having a set of timestamps.|
+|[COUNT](#count)|Calculates a metric having a set of time stamps.|
 |[CULL_ABOVE](#cull_above)  |Removes data points from metrics if the value is above a limit.|
 |[CULL_BELOW](#cull_below)  |Removes data points from metrics id the value is below a limit  |
 |[DERIVATIVE](#derivative)|Calculates the discrete time derivative. |
-|[DEVIATION](#deviation)|Calculates the standard deviation per timestamp for a collection of input series, or the standard deviation for all data points for a single input series.|
+|[DEVIATION](#deviation)|Calculates the standard deviation per time stamp for a collection of input series, or the standard deviation for all data points for a single input series.|
 |[DIFF](#diff)|Calculates an arithmetic difference.| 
 |[DIFF_V](#diff_v)|Calculates and arithmetic difference using a vector of subtrahends to be subtracted from each input time series.|
 |[DIVIDE](#divide)|Calculates a quotient.| 
@@ -32,14 +32,14 @@ In the syntax examples, the <time_series> token represents the result of either 
 |[INCLUDE](#include)| Retains metrics based on the matching of a regular expression against the metrics identifier.|
 |[INTEGRAL](#integral)| Calculates the discrete time integral.|
 |[JOIN](#join)| Joins multiple lists of metrics into a single list. |
-|[LIMIT](#limit) | Returns a subset input metics in stable order from the head of the list not to exceed the specified limit. |
+|[LIMIT](#limit) | Returns a subset input metrics in stable order from the head of the list not to exceed the specified limit. |
 |[LOG](#log) |Calculates the logarithm according to the specified base.|
-|[LOWEST](#lowest)|Evaluates all input metrics based on an evaluation of the metric data point values, returning top metics having the lowest evaluated value.|
+|[LOWEST](#lowest)|Evaluates all input metrics based on an evaluation of the metric data point values, returning top metrics having the lowest evaluated value.|
 |[MAX](#max)|For each timestamp in the input range, calculate the maximum value across all input metrics. |
 |[MIN](#min)  |For each timestamp in the input range, calculate the minimum value across all input metrics.|
 |[MOVING](#moving)| Evaluates input metrics using a moving window. |
 |[NORMALIZE](#normalize)| Normalizes the data point values of time series.|
-|[NORMALIZE_V](#normalize_v)| Normalizes the data point value of time series using a vector of unit normals to be applied to each input time series.|
+|[NORMALIZE_V](#normalize_v)| Normalizes the data point value of time series using a vector of unit normal's to be applied to each input time series.|
 |[PERCENTILE](#percentile)| Calculates the Nth percentile.|
 |[PROPAGATE](#propagate)|Forward fills gaps with the last known value at the start(earliest occurring time) of the gap. |
 |[RANGE](#range)| Calculates the difference between the maximum and minimum values at each timestamp.|
