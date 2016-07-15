@@ -1849,7 +1849,7 @@ Output:
 }]
 ```
 
-##Normalize
+##NORMALIZE
 Normalizes the data point values of time-series. If a normal constant is supplied, it is used as the unit normal otherwise, the unit normal is the sum of data point values at each time stamp.
 
 ```java
@@ -1952,6 +1952,500 @@ Output:
     "1444665600000": "0.5",
     "1444680000000": "0.5",
     "1444694400000": "0.5"
+  }
+}]
+```
+
+##NORMALIZE_V
+Normalizes the data point values of time-series using vector of unit normals to be applied to each input time-series. 
+
+```Java
+NORMALIZE_V(<time_series>[,<time_series>]*,<unitnormal_time_series>)
+```
+#####`Vector Normalize Example: NORMALIZE_V(-1d:scope:metricA:avg,-1d:scope:metricB:avg,-1d:scope:normals:avg)`
+```java
+Input: 
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "2",
+    "1444392000000": "3",
+    "1444406400000": "4",
+    "1444420800000": "5",
+    "1444435200000": "6",
+    "1444449600000": "7"
+  }
+},{
+  "scope": "scope",
+  "metric": "normals",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "10",
+    "1444406400000": "100",
+    "1444420800000": "100",
+    "1444435200000": "10",
+    "1444449600000": "1"
+  }
+}]
+
+Output:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "0.2",
+    "1444406400000": "0.03",
+    "1444420800000": "0.04",
+    "1444435200000": "0.5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "2",
+    "1444392000000": "0.3",
+    "1444406400000": "0.04",
+    "1444420800000": "0.05",
+    "1444435200000": "0.6",
+    "1444449600000": "7"
+  }
+}]
+```
+
+##PERCENTILE
+Calculates the Nth percentile. If a window size is specified, each metric will be evaluated individually using the specified moving window. Otherwise, the set of data points across metrics at each given time stamp are evaluated resulting in a single metric result. The Nth percentile value must be between 0 and 100, inclusive. 
+
+```java
+PERCENTILE(<time_series>[,<time_series>]*,$npercent)
+```
+```Java
+PERCENTILE(<time_series>[,<time_series>]*,$npercent,$interval)
+```
+
+#####`Example: PERCENTILE(-1d:scope:metric[ABCD]:avg:1d-max,$95)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "-1",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "2",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricC",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "4",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricD",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "8",
+  }
+}]
+
+Output:
+[{
+  "scope": "PERCENTILE",
+  "metric": "result",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "7.4",
+  }
+}]
+```
+
+#####`Example: PERCENTILE(-1d:scope:metric:avg:6h-max,$95,$1d)`
+```java
+Input: 
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "-1",
+    "1444392000000": "2",
+    "1444406400000": "4",
+    "1444420800000": "8",
+  }
+}]
+
+Output:
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444420800000": "7.4",
+  }
+}]
+```
+
+##PROPAGATE
+Forward fills gaps with the last known value at the star (earliest occurring time) of the gap. The maximum gap size is specified using the interval parameter. 
+
+```java
+PROPAGATE(<time_series>[,<time_series>]*,$interval)
+```
+#####`Example: PROPAGATE(-1d:scope:metric:avg:6h-max,$6h)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444420800000": "4",
+  }
+}]
+
+Output:
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "4",
+  }
+}]
+```
+##RANGE
+Calculate the difference between maximum and minimum values at each time stamp. If a single time-series is specified, the minimum and maximum of all values in the time-series is returned. 
+```java
+RANGE(<time_series>[,<time_series>]*)
+```
+
+#####`Example: RANGE(-1d:scope:metric[ABCD]:avg:1d-max)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "-1",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "2",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricC",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "4",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricD",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "8",
+  }
+}]
+
+Output:
+[{
+  "scope": "RANGE",
+  "metric": "result",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "9.0",
+  }
+}]
+```
+
+##SCALE
+Calculates a product. If a multiplier is provided, it's multiplied into each data point in the set of input metrics, otherwise the data point values of each time stamp for all but the first metric are multiplied into the data point value of the first metric. 
+
+```java
+SCALE(<time_series>[,<time_series>]*,$multiplier)
+```
+```Java
+SCALE(<time_series>[,<time_series>]*)
+```
+
+#####`Example: SCALE(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg)`
+```Java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "1",
+    "1444435200000": "1",
+    "1444449600000": "1"
+  }
+}]
+
+Output:
+[{
+  "scope": "SCALE",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+}]
+```
+#####`Example: SCALE(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,$1)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "1",
+    "1444435200000": "1",
+    "1444449600000": "1"
+  }
+}]
+
+Output:
+[{
+  "scope": "SCALE",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "1",
+    "1444435200000": "1",
+    "1444449600000": "1"
+  }
+}]
+```
+
+##SCALE_V
+Calculates a product using a vector of multipliers to be multiplied into each input time-series. 
+
+```java
+SCALE_V(<time_series>[,<time_series>]*,<multiplier_time_series>)
+```
+
+#####`Example: SCALE_V(-1d:scope:metricA:avg,-1d:scope:metricB:avg,-1d:scope:multipliers:avg)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "2",
+    "1444392000000": "3",
+    "1444406400000": "4",
+    "1444420800000": "5",
+    "1444435200000": "6",
+    "1444449600000": "7"
+  }
+},{
+  "scope": "scope",
+  "metric": "multipliers",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "1",
+    "1444435200000": "1",
+    "1444449600000": "1"
+  }
+}]
+
+Output:
+[{
+  "scope": "SCALE_V",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "SCALE_V",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "2",
+    "1444392000000": "3",
+    "1444406400000": "4",
+    "1444420800000": "5",
+    "1444435200000": "6",
+    "1444449600000": "7"
+  }
+}]
+```
+
+##SHIFT
+Shifts the time stamp for each data point by the specified constant. 
+
+```java
+SHIFT(<time_series>[,<time_series>]*,$interval)
+```
+
+#####`Example: SHIFT(-1d:scope:metric:avg:4h-avg,$4h)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+  }
+}]
+Output:
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444392000000": "1",
+    "1444406400000": "2",
+    "1444420800000": "3",
+    "1444435200000": "4",
+    "1444449600000": "5"
   }
 }]
 ```
