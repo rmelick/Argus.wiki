@@ -2449,3 +2449,320 @@ Output:
   }
 }]
 ```
+
+##SORT
+Sorat a list of metrics. The required type parameter can be one maxima, minima, name, or dev. The required order parameter must be one of ascending or descending. The optional limit parameter indicates the maximum number of series to return. If the limit parameter is omitted, all results are returned.      
+
+The maxima sort uses the maximum value of all the data points in each series to perform the sort. Likewise, the minima sort uses the minimum value from all the data points in each series. The deviation sort uses the standard deviation calculated for each series to perform the sort. The name sort uses the metric identifier to perform the sort. 
+
+```java
+SORT(<time_series>[,<time_series>]*,$type,$order,$limit)
+```
+
+#####`Example:SORT(-1d:scope:metric[AB]:avg:4h-avg,$name,$descending)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "7",
+    "1444392000000": "8",
+    "1444406400000": "9",
+    "1444420800000": "10",
+    "1444435200000": "11",
+    "1444449600000": "12"
+  }
+}]
+
+Output:
+[{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "7",
+    "1444392000000": "8",
+    "1444406400000": "9",
+    "1444420800000": "10",
+    "1444435200000": "11",
+    "1444449600000": "12"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+}]
+```
+
+##SUM
+Calculates an arithmetic sum. If an addend is provided, it's added to each data point in the set of input metrics, otherwise the data point values of each time stamp are summed.
+```java
+SUM(<time_series>[,<time_series>]*,$addend)
+```
+```Java
+SUM(<time_series>[,<time_series>]*)
+```
+
+#####`Example: SUM(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "1",
+    "1444435200000": "1",
+    "1444449600000": "1"
+  }
+}]
+
+Output:
+[{
+  "scope": "SUM",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "2",
+    "1444392000000": "3",
+    "1444406400000": "4",
+    "1444420800000": "5",
+    "1444435200000": "6",
+    "1444449600000": "7"
+  }
+}]
+```
+#####`Example: SUM(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,$1)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "1",
+    "1444435200000": "1",
+    "1444449600000": "1"
+  }
+}]
+
+Output:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "2",
+    "1444392000000": "3",
+    "1444406400000": "4",
+    "1444420800000": "5",
+    "1444435200000": "6",
+    "1444449600000": "7"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "2",
+    "1444392000000": "2",
+    "1444406400000": "2",
+    "1444420800000": "2",
+    "1444435200000": "2",
+    "1444449600000": "2"
+  }
+}]
+```
+
+##SUM_V
+Calculates an arithmetic sum using a vector of addends to be summed with each input time-series.
+```java
+SUM_V(<time_series>[,<time_series>]*,<addend_time_series>)
+```
+
+#####`Example: SUM_V(-1d:scope:metricA:avg,-1d:scope:metricB:avg,-1d:scope:addends:avg)`
+```java
+Input: 
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "4",
+    "1444435200000": "5",
+    "1444449600000": "6"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "2",
+    "1444392000000": "3",
+    "1444406400000": "4",
+    "1444420800000": "5",
+    "1444435200000": "6",
+    "1444449600000": "7"
+  }
+},{
+  "scope": "scope",
+  "metric": "addends",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "1",
+    "1444406400000": "1",
+    "1444420800000": "1",
+    "1444435200000": "1",
+    "1444449600000": "1"
+  }
+}]
+
+Output:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "2",
+    "1444392000000": "3",
+    "1444406400000": "4",
+    "1444420800000": "5",
+    "1444435200000": "6",
+    "1444449600000": "7"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "3",
+    "1444392000000": "4",
+    "1444406400000": "5",
+    "1444420800000": "6",
+    "1444435200000": "7",
+    "1444449600000": "8"
+  }
+}]
+```
+
+##UNION
+Performs the union of all data points for the given time-series. If more than one data point exists at a given time stamp, the first value encountered is used. 
+
+```java
+UNION(<time_series>[,<time_series>]*)
+```
+
+#####`Example: UNION(-1d:scope:metricA:avg,-1d:scope:metricB:avg)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444406400000": "4",
+    "1444420800000": "5",
+    "1444435200000": "6",
+    "1444449600000": "7"
+  }
+}]
+
+Output:
+{
+  "scope": "UNION",
+  "metric": "result",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+    "1444420800000": "5",
+    "1444435200000": "6",
+    "1444449600000": "7"
+  }
+}
+```
