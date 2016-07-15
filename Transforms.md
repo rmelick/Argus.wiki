@@ -1833,3 +1833,125 @@ Input:
 }]
 
 Output:
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444622400000": null,
+    "1444636800000": "459.0",
+    "1444651200000": "471.5",
+    "1444665600000": "578.5",
+    "1444680000000": "583.0",
+    "1444694400000": "386.5"
+  }
+}]
+```
+
+##Normalize
+Normalizes the data point values of time-series. If a normal constant is supplied, it is used as the unit normal otherwise, the unit normal is the sum of data point values at each time stamp.
+
+```java
+NORMALIZE(<time_series>[,<time_series>]*,$unitnormal)
+```
+
+```java
+NORMALIZE(<time_series>[,<time_series>]*)
+```
+#####`Example: NORMALIZE(-1d:scope:metric:avg:4h-max,$10)`
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444622400000": "452.0",
+    "1444636800000": "466.0",
+    "1444651200000": "477.0",
+    "1444665600000": "680.0",
+    "1444680000000": "486.0",
+    "1444694400000": "287.0"
+  }
+}]
+
+Output:
+{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444622400000": "45.2",
+    "1444636800000": "46.6",
+    "1444651200000": "47.7",
+    "1444665600000": "68.0",
+    "1444680000000": "48.6",
+    "1444694400000": "28.7"
+  }
+}
+```
+
+#####`Function Example: NORMALIZE(-1d:scope:metric:avg:4h-max-1d:scope:metric:avg:4h-max)`
+
+```Java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444622400000": "452.0",
+    "1444636800000": "466.0",
+    "1444651200000": "477.0",
+    "1444665600000": "680.0",
+    "1444680000000": "486.0",
+    "1444694400000": "287.0"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444622400000": "452.0",
+    "1444636800000": "466.0",
+    "1444651200000": "477.0",
+    "1444665600000": "680.0",
+    "1444680000000": "486.0",
+    "1444694400000": "287.0"
+  }
+}]
+
+Output:
+[{
+  "scope": "scope",
+  "metric": "metric",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444622400000": "0.5",
+    "1444636800000": "0.5",
+    "1444651200000": "0.5",
+    "1444665600000": "0.5",
+    "1444680000000": "0.5",
+    "1444694400000": "0.5"
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444622400000": "0.5",
+    "1444636800000": "0.5",
+    "1444651200000": "0.5",
+    "1444665600000": "0.5",
+    "1444680000000": "0.5",
+    "1444694400000": "0.5"
+  }
+}]
+```
