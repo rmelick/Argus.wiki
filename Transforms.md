@@ -669,7 +669,7 @@ Output:
 ```
 
 ##DIFF
-Calculates an arithmetic difference. If a subtrahend is provided, it's subtracted from each data point in the set of input metrics, otherwise the data point values of each time series timestamp for all but the first metric are subtracted from the data point value of the first metric.
+Calculates an arithmetic difference. If no subtrahend is provided, the data point values of each time series timestamp for all but the first metric are subtracted from the data point value of the first metric. If a subtrahend is provided as value, it's subtracted from each data point in the set of input metrics. If a subtrahend is provided as a constant "UNION", the data point values of each time series timestamp for all but the first metric are subtracted from the data point value of the first metric, and all datapoints that do not share common timestamps will be left as is in the first metric.
 
 ```java
 DIFF(<time_series>[,<time_series>]*,$subtrahend)      
@@ -866,9 +866,10 @@ Output:
     "1444449600000": "6"
   }
 }]
+```
 
 ##DIVIDE
-Calculates a quotient. If a divisor is provided, it's divided into each data point in the set of input metrics, otherwise the data point values of each timestamp for all but hte first metric are divided into the data point value of the first metric. 
+Calculates a quotient. If no divisor is provided, the data point values of each timestamp for all but the first metric are divided into the data point value of the first metric.  If a divisor is provided as a value, it's divided into each data point in the set of input metrics. If a divisor is provided as constant 'UNION', the data point values of each timestamp for all but the first metric are divided into the data point value of the first metric, and all data points that do not share common timestamp will be left as is in the first metric.
 
 ```java
 DIVIDE(<time_series>[,<time_series>]*,$divisor)      
@@ -2213,7 +2214,7 @@ Output:
 ```
 
 ##SCALE
-Calculates a product. If a multiplier is provided, it's multiplied into each data point in the set of input metrics, otherwise the data point values of each time stamp for all but the first metric are multiplied into the data point value of the first metric. 
+Calculates a product. If no multiplier is provided, the data point values of each time stamp for all but the first metric are multiplied into the data point value of the first metric. If a multiplier is provided as a value, it's multiplied into each data point in the set of input metrics. If a multiplier is provided as a constant "UNION", the data point values of each time stamp for all but the first metric are multiplied into the data point value of the first metric, and all data points that do not share any common timestamp will be left as is in the first metric.
 
 ```java
 SCALE(<time_series>[,<time_series>]*,$multiplier)
@@ -2521,7 +2522,7 @@ Output:
 ```
 
 ##SUM
-Calculates an arithmetic sum. If an addend is provided, it's added to each data point in the set of input metrics, otherwise the data point values of each time stamp are summed.
+Calculates an arithmetic sum. If no added is provided, the data point values of each time stamp are summed if they share a common timestamp. If an addend is provided as value, it is added to each overlapping data point in the set of input metrics. If an addend is provided as constant 'UNION', the data point values of each time stamp are summed regardless if they share a common timestamp.
 ```java
 SUM(<time_series>[,<time_series>]*,$addend)
 ```
