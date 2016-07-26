@@ -7,11 +7,11 @@ The Batch object encapsulates metadata about a set of queries and wraps an array
 | --- | --- | ---
 | status | int | Status of the batch -- default statuses are queued, processing, done, and errored 
 | ttl | int | Time for the finished results to live after the entire batch is evaluated
-| createdDate | long | Timestamp at which the dashboard was created 
+| createdDate | long | Timestamp at which the batch was created 
 | ownerName | string | Principal owner of the batch
 | queries | object[] | The individuals queries of the batch. Contains expression, metric entity after evaluation, and error message if the query failed. 
 
-###### Example: Dashboard Entity
+###### Example: Batch Entity
 
 ```javascript
 {
