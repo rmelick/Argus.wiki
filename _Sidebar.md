@@ -16,6 +16,7 @@
   * [Notification](Notification)    
   * [Annotation](Annotation)     
   * [Metric](Metric)    
+  * [Batch](Batch)  
   * [Dashboard](Dashboard)    
   * [History](History)     
   * [Namespace](Namespace)     
