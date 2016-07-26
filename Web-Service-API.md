@@ -33,6 +33,7 @@ All data is received as a JSON object. The Web API [Data Model](Data Model) prov
 |[Audit](Audit resource)   |Provides methods to examine audit history information for data objects    |GET   |/audit   |
 |[Authentication](Authentication resource)   |Provides methods to authenticate users   |POST, GET   |/auth   |
 |[Annotation](Annotation Resource)   |Provides methods to query annotations   |GET   |/annotations   |
+|[Batches](Batches Resource)   |Provides methods to manipulate batches   |GET, DELETE   |/batches   |
 |[Collection](Collection Resource)   |Provides methods to collect annotation events and metric data   |PUT, POST, GET, DELETE   |/collection   |
 |[Dashboards](Dashboard Resource)   |Provides methods to manipulate dashboards   |PUT, POST, GET, DELETE   |/dashboards   |
 |[Discover](Discover Resource)   |Provides methods to discovery resources   |GET   |/discover   |
