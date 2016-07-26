@@ -27,6 +27,7 @@
   * [/annotations](Annotation Resource)
   * [/audit](Audit Resource)
   * [/authentication](Authentication Resource)
+  * [/batches](Batches Resource)
   * [/collection](Collection Resource)
   * [/dashboards](Dashboard Resource)
   * [/discover](Discover Resource)
