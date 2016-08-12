@@ -5,11 +5,11 @@ The Batch object encapsulates metadata about a set of queries and wraps an array
 
 | Field Name | Type | Description 
 | --- | --- | ---
-| status | int | Status of the batch -- default statuses are queued, processing, done, and errored 
-| ttl | int | Time for the finished results to live after the entire batch is evaluated
+| status | int | Status of the batch. Default statuses are:<br>**queued**: initial status, any query has yet to be processed<br>**processing**: at least one query is still being evaluated<br>**done**: All queries finished successfully<br>**error**: all queries finished, but at least one of them had an error 
+| ttl | int | Time for the finished results to live *after the entire batch is evaluated*
 | createdDate | long | Timestamp at which the batch was created 
 | ownerName | string | Principal owner of the batch
-| queries | object[] | The individuals queries of the batch. Contains expression, metric entity after evaluation, and error message if the query failed. 
+| queries | object[] | The individuals queries of the batch. Contains:<br>**expression**,<br>**result**: metric entity after evaluation (uses the JSON schema of the Metric model)<br>**message**: error message if the query failed. 
 
 ###### Example: Batch Entity
 
