@@ -2,7 +2,7 @@
 ***
 
 #Web API Dashboard Endpoints
-Provides methods to authenticate users.      
+Provides methods for dashboards.      
 
 |Endpoint   |Method   |Description   |
 |---|---|---|
