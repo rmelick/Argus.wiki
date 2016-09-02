@@ -805,15 +805,14 @@ Output:
 ```
 
 ##CULL_ABOVE
-Removes data points from metrics if their value is above a limit.
-
-> **NOTE**: Cull above and cull below require two constants: limit and type.
+Removes data points from metrics that have their value above a limit or percentile. CULL_ABOVE takes type as a parameter. If the type is value, then CULL_ABOVE removes data points from metrics that have their value above the limit. If the type is percentile, then CULL_ABOVE removes data points that have their value above (limit)th percentile of the data points.
 
 ```java
-CULL_ABOVE(<time_series>[,<time_series>]*,<limit>)
+CULL_ABOVE(<time_series>[,<time_series>]*,<limit>,<type>)
+(type can be either "value" or "percentile")
 ```
 
-#####`Example: CULL_ABOVE(-2d:-1d:scope:metric:avg:4h-avg,$3)`
+#####`Example: CULL_ABOVE(-2d:-1d:scope:metric:avg:4h-avg,$3,$value)`
 
 ```javascript
 Input:
@@ -847,13 +846,14 @@ Output:
 ```
 
 ##CULL_BELOW
-Removes data points from metrics that have their value below a limit.
+Removes data points from metrics that have their value below a limit or percentile. CULL_BELOW takes type as a parameter. If the type is value, then CULL_BELOW removes data points from metrics that have their value below the limit. If the type is percentile, then CULL_BELOW removes data points that have their value below (limit)th percentile of the data points.
 
 ```java
-CULL_BELOW(<time_series>[,<time_series>]*,<limit>)
+CULL_BELOW(<time_series>[,<time_series>]*,<limit>,<type>)
+(type can be either "value" or "percentile")
 ```
 
-#####`Example: CULL_BELOW(-2d:-1d:scope:metric:avg:4h-avg,$3)`
+#####`Example: CULL_BELOW(-2d:-1d:scope:metric:avg:4h-avg,$3,$value)`
 
 ```javascript
 Input:
