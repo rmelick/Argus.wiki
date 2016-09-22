@@ -139,7 +139,7 @@ You can use regular expression matching on any metric identifier field within a 
 ##Transforms
 Various functions that you can specify to perform transformation on a time series are available as part of the query syntax. You can next transforms as needed to synthesize more complicated transforms. For example, you can use the DIVIDE and SCALE transforms to synthesize the calculation of a percent.       
 
-Transforms generally take one of two types of parameters as input. The most common parameter type is a metric query. The other parameter is a constant that can be a string literal or a number. Constants are indicated by prepending a ‘$’ to the constant value.     
+Transforms generally take one of two types of parameters as input. The most common parameter type is a metric query. The other parameter is a constant that can be a string literal or a number. Constants are indicated by encapsulating the constant value within ‘#’ characters.     
 
 Each transform describes its input parameters and types, but generally, metric transforms are multiple input and multiple output functions.        
 
