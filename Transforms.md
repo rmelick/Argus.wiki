@@ -64,7 +64,7 @@ ABOVE(<time_series>[,<time_series>]*,<limit>,<type>)
 ABOVE(<time_series>[,<time_series>]*,<limit>)
 ```
 
-#####`Example 1: ABOVE(-1d:scope:metric:avg:4h-avg, $0.5, $avg)`
+#####`Example 1: ABOVE(-1d:scope:metric:avg:4h-avg, #0.5#, #avg#)`
 ```javascript
 Input:
 {
@@ -86,7 +86,7 @@ Output:
 []
 ```
 
-##### `Example 2: ABOVE(-1d:scope:metric:avg:4h-avg, $0.5)`
+##### `Example 2: ABOVE(-1d:scope:metric:avg:4h-avg, #0.5#)`
 ```javascript
 Input:
 {
@@ -121,7 +121,7 @@ Output:
 }
 ```
 
-##### `Example 3: ABOVE(-1d:scope:metric:avg:4h-avg, $0.5, $recent)`
+##### `Example 3: ABOVE(-1d:scope:metric:avg:4h-avg, #0.5#, #recent#)`
 ```javascript
 Input:
 {
@@ -209,9 +209,9 @@ ALIAS(<time_series)[,<time-series>]*)
 ```
 |Input|Output|
 |----|----|
-|ALIAS(-1d:scope:metric:avg:4h-avg, $new_metric, $literal)|-1d:scope:new_metric:avg:4h-avg (Changes the output metric name to new_metric)|
-|ALIAS(-1d:scope:metric:avg:4h-avg, $/metric/new_metric/, $regex)|-1d:scope:new_metric:avg:4h-avg (Replaces “metric” in input metric name with “new_metric” in output metric name)|
-|ALIAS(-1d:scope:old_metric:avg:4h-avg, $/old/new/, $regex)|-1d:scope:new_metric:avg:4h-avg (Replaces “old” in input metric name with “new” in output metric name|
+|ALIAS(-1d:scope:metric:avg:4h-avg, #new_metric#, #literal#)|-1d:scope:new_metric:avg:4h-avg (Changes the output metric name to new_metric)|
+|ALIAS(-1d:scope:metric:avg:4h-avg, $/metric/new_metric/, #regex#)|-1d:scope:new_metric:avg:4h-avg (Replaces “metric” in input metric name with “new_metric” in output metric name)|
+|ALIAS(-1d:scope:old_metric:avg:4h-avg, $/old/new/, #regex#)|-1d:scope:new_metric:avg:4h-avg (Replaces “old” in input metric name with “new” in output metric name|
 
 ##ANOMALY_DENSITY
 
@@ -219,13 +219,13 @@ Calculates an anomaly score for each data point based on the probability density
 
 Probability density is a measure of the relative likelihood of a value occurring in a distribution. This transform finds the probability density of each data point and converts the value to a more meaningful anomaly score.
 
-This transform supports contextual anomaly detection. This is useful for detecting anomalies in periods of data instead of the entire distribution (ex. "Is this point an anomaly compared to data in the past week?"). Given a value for `$context`, the transform will evaluate each data point against the data points in the context period before it. For example, if `$context` had a value of `$7d`, then each data point would be evaluated against data from 7 days before it to determine its anomaly score.
+This transform supports contextual anomaly detection. This is useful for detecting anomalies in periods of data instead of the entire distribution (ex. "Is this point an anomaly compared to data in the past week?"). Given a value for `#context#`, the transform will evaluate each data point against the data points in the context period before it. For example, if `#context#` had a value of `#7d#`, then each data point would be evaluated against data from 7 days before it to determine its anomaly score.
 
 **Important:** The probability density technique assumes that the underlying data is normally distributed. For best results, this transform should be applied to metrics with an approximately normal distribution.
 
 ```java
 ANOMALY_DENSITY(<time_series>)
-ANOMALY_DENSITY(<time_series>, $context)
+ANOMALY_DENSITY(<time_series>, #context#)
 ```
 
 #####`Example 1: ANOMALY_DENSITY(-1d:scope:metric:sum)`
@@ -267,7 +267,7 @@ Output:
 }
 ```
 
-#####`Example 2: ANOMALY_DENSITY(-1d:scope:metric:sum, $7d)`
+#####`Example 2: ANOMALY_DENSITY(-1d:scope:metric:sum, #7d#)`
 ```javascript
 Input:    
 {
@@ -318,17 +318,17 @@ Output:
 
 ##ANOMALY_KMEANS
 
-Calculates an anomaly score for each data point using a K-Means clustering of the metric data with `$k` clusters. An anomaly score is a value between 0 - 100 that reflects how likely a data point is an anomaly relative to other data points in the metric - a higher score indicates that the point is more likely to be an anomaly.
+Calculates an anomaly score for each data point using a K-Means clustering of the metric data with `#k#` clusters. An anomaly score is a value between 0 - 100 that reflects how likely a data point is an anomaly relative to other data points in the metric - a higher score indicates that the point is more likely to be an anomaly.
 
 K-Means is an unsupervised clustering algorithm that groups data into clusters based on similarities between the data points. Given a dataset and an input k, the algorithm splits the dataset into k clusters with k "cluster centroids". After the clusters have been identified, the anomaly scores are assigned by calculating the relative distance of each data point to its cluster centroid.
 
 K-Means is a non-parametric algorithm, so it works well even when the data is not normally distributed. This transform is useful for detecting anomalies in clusters of data, where the number of clusters is known. It minimizes false positives by detecting actual anomalies instead of natural variations in clusters of data.
 
 ```java
-ANOMALY_KMEANS(<time_series>, $k)
+ANOMALY_KMEANS(<time_series>, #k#)
 ```
 
-#####`Example 1: ANOMALY_KMEANS(-1d:scope:metric:sum, $3)`
+#####`Example 1: ANOMALY_KMEANS(-1d:scope:metric:sum, #3#)`
 ```javascript
 Input:    
 {
@@ -383,13 +383,13 @@ Calculates an anomaly score for each data point using Robust Principal Component
 
 RPCA is a dimensionality reduction technique that identifies a low rank approximation of the data, random noise, and a set of outliers. It produces a noise vector, which is used to assign anomaly scores to data points. More details here: http://techblog.netflix.com/2015/02/rad-outlier-detection-on-big-data.html.
 
-RPCA is particularly good at detecting anomalies in seasonal data. The constant `$length_of_season` describes the length of a season in the metric, so that the algorithm can ignore seasonal variability and identify actual anomalies.
+RPCA is particularly good at detecting anomalies in seasonal data. The constant `#length_of_season#` describes the length of a season in the metric, so that the algorithm can ignore seasonal variability and identify actual anomalies.
 
 ```java
-ANOMALY_RPCA(<time_series>, $length_of_season)
+ANOMALY_RPCA(<time_series>, #length_of_season#)
 ```
 
-#####`Example 1: ANOMALY_RPCA(-21d:scope:metric:sum:1d-sum, $7d)`
+#####`Example 1: ANOMALY_RPCA(-21d:scope:metric:sum:1d-sum, #7d#)`
 ```javascript
 Input:    
 {
@@ -460,13 +460,13 @@ Calculates an anomaly score for each data point based on the z-score of the data
 
 Z-score measures the number of standard deviations a value is away from the mean of the distribution. This transform finds the z-score of each data point and converts the value to a more meaningful anomaly score.
 
-This transform supports contextual anomaly detection. This is useful for detecting anomalies in periods of data instead of the entire distribution (ex. "Is this point an anomaly compared to data in the past week?"). Given a value for `$context`, the transform will evaluate each data point against the data points in the context period before it. For example, if `$context` had a value of `$7d`, then each data point would be evaluated against data from 7 days before it to determine its anomaly score.
+This transform supports contextual anomaly detection. This is useful for detecting anomalies in periods of data instead of the entire distribution (ex. "Is this point an anomaly compared to data in the past week?"). Given a value for `#context#`, the transform will evaluate each data point against the data points in the context period before it. For example, if `#context#` had a value of `#7d#`, then each data point would be evaluated against data from 7 days before it to determine its anomaly score.
 
 **Important:** The z-score technique assumes that the underlying data is normally distributed. For best results, this transform should be applied to metrics with an approximately normal distribution.
 
 ```java
 ANOMALY_ZSCORE(<time_series>)
-ANOMALY_ZSCORE(<time_series>, $context)
+ANOMALY_ZSCORE(<time_series>, #context#)
 ```
 
 #####`Example 1: ANOMALY_ZSCORE(-1d:scope:metric:sum)`
@@ -508,7 +508,7 @@ Output:
 }
 ```
 
-#####`Example 2: ANOMALY_ZSCORE(-1d:scope:metric:sum, $7d)`
+#####`Example 2: ANOMALY_ZSCORE(-1d:scope:metric:sum, #7d#)`
 ```javascript
 Input:    
 {
@@ -617,7 +617,7 @@ BELOW(<time_series>[,<time_series>]*,<limit>,<type>)
 BELOW(<time_series>[,<time_series>]*,<limit>)
 ```
 
-#####`Example 1: BELOW(-1d:scope:metric:avg:4h-avg,$0.5,$avg)`
+#####`Example 1: BELOW(-1d:scope:metric:avg:4h-avg,#0.5#,#avg#)`
 ```javascript
 Input:
 {
@@ -652,7 +652,7 @@ Output:
 }
 ```
 
-#####`Example 2: BELOW(-1d:scope:metric:avg:4h-avg,$0.5)`
+#####`Example 2: BELOW(-1d:scope:metric:avg:4h-avg,#0.5#)`
 ```javascript
 Input:
 {
@@ -672,7 +672,7 @@ Input:
 Output:
 []
 ```
-#####`Example 3: BELOW(-1d:scope:metric:avg:4h-avg,$0.5,recent)`
+#####`Example 3: BELOW(-1d:scope:metric:avg:4h-avg,#0.5#,recent)`
 ```javascript
 Input:
 {
@@ -712,10 +712,10 @@ Output:
 Returns all data points that are consecutive. The first interval parameter defines the threshold of consecutivity that you want to collect. Any continuous data points whose connected time window larger than this threshold will be collected. The second internal parameter is the by default data point density on the time series.
 
 ```java
-CONSECUTIVE(,time_series>,$interval,$interval)
+CONSECUTIVE(,time_series>,#interval#,#interval#)
 ```
 
-#####`Example: CONSECUTIVE(-1d:scope:metric:avg:4h-avg,$3s,$1s)`
+#####`Example: CONSECUTIVE(-1d:scope:metric:avg:4h-avg,#3s#,#1s#)`
 
 ```javascript
 Input:
@@ -812,7 +812,7 @@ CULL_ABOVE(<time_series>[,<time_series>]*,<limit>,<type>)
 (type can be either "value" or "percentile")
 ```
 
-#####`Example: CULL_ABOVE(-2d:-1d:scope:metric:avg:4h-avg,$3,$value)`
+#####`Example: CULL_ABOVE(-2d:-1d:scope:metric:avg:4h-avg,#3#,#value#)`
 
 ```javascript
 Input:
@@ -853,7 +853,7 @@ CULL_BELOW(<time_series>[,<time_series>]*,<limit>,<type>)
 (type can be either "value" or "percentile")
 ```
 
-#####`Example: CULL_BELOW(-2d:-1d:scope:metric:avg:4h-avg,$3,$value)`
+#####`Example: CULL_BELOW(-2d:-1d:scope:metric:avg:4h-avg,#3#,#value#)`
 
 ```javascript
 Input:
@@ -935,11 +935,11 @@ Output:
 Calculates the standard deviation per timestamp for a collection of input series, or the standard deviation for all data points for a single input series. The required tolerance parameter is a decimal fraction between 0.0 and 1.0 that describes the allowed percentage of missing data to be considered before not performing the operation. The operational points parameter is the number of point to evaluate starting with the most recent. Ig specified, the points parameter will always evaluate the deviation as a row operation on each input time series, If the point parameter is omitted, then for an input of a single time series, all the data points in the series will be used for evaluation.
 
 ```java
-DEVIATION(<time_series>[,<time_series>]*,$tolerance,$points)     
-DEVIATION(<time_series>[,<time_series>]*,$tolerance)
+DEVIATION(<time_series>[,<time_series>]*,#tolerance#,#points#)     
+DEVIATION(<time_series>[,<time_series>]*,#tolerance#)
 ```
 
-#####`Example 1: DEVIATION(-1d:metric:avg:4h-avg,$0.1,$6)`
+#####`Example 1: DEVIATION(-1d:metric:avg:4h-avg,#0.1#,#6#)`
 ```Java
 Input:
 [{
@@ -968,7 +968,7 @@ Output:
   }
 }]
 ```
-#####`Example2: DEVIATION(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,$0.1)`
+#####`Example2: DEVIATION(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,#0.1#)`
 ```Java
 Input:
 [{
@@ -1020,7 +1020,7 @@ Output:
 Calculates an arithmetic difference. If no subtrahend is provided, the data point values of each time series timestamp for all but the first metric are subtracted from the data point value of the first metric. If a subtrahend is provided as value, it's subtracted from each data point in the set of input metrics. If a subtrahend is provided as a constant "UNION", the data point values of each time series timestamp for all but the first metric are subtracted from the data point value of the first metric, and all datapoints that do not share common timestamps will be left as is in the first metric.
 
 ```java
-DIFF(<time_series>[,<time_series>]*,$subtrahend)      
+DIFF(<time_series>[,<time_series>]*,#subtrahend#)      
 DIFF(<time_series>[,<time_series>]*)
 ```
 
@@ -1073,7 +1073,7 @@ Output:
 }]
 ```
 
-#####`Example 2: DIFF(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,$1)`
+#####`Example 2: DIFF(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,#1#)`
 ```Java
 Inout:
 [{
@@ -1220,7 +1220,7 @@ Output:
 Calculates a quotient. If no divisor is provided, the data point values of each timestamp for all but the first metric are divided into the data point value of the first metric.  If a divisor is provided as a value, it's divided into each data point in the set of input metrics. If a divisor is provided as constant 'UNION', the data point values of each timestamp for all but the first metric are divided into the data point value of the first metric, and all data points that do not share common timestamp will be left as is in the first metric.
 
 ```java
-DIVIDE(<time_series>[,<time_series>]*,$divisor)      
+DIVIDE(<time_series>[,<time_series>]*,#divisor#)      
 DIVIDE(<time_series>[,<time_series>]*)     
 ```
 
@@ -1272,7 +1272,7 @@ Output:
 }]
 ```
 
-#####`Example 2: DIVIDE(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,$1)`
+#####`Example 2: DIVIDE(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,#1#)`
 
 ```java
 Input:
@@ -1417,10 +1417,10 @@ Output:
 Down samples one or more metrics. The downsampler expression supplied is the standard metric downsampler consisting of the aggregation function and period. For example, '1s-avg'.
 
 ```java
-DOWNSAMPLE(<time_series>[,<time_series>]*,$downsampler)
+DOWNSAMPLE(<time_series>[,<time_series>]*,#downsampler#)
 ```
 
-#####`Example: DOWNSAMPLE(-8h:argus.jvm:file.descriptor.open:sum:1h-max,$4h-avg)`
+#####`Example: DOWNSAMPLE(-8h:argus.jvm:file.descriptor.open:sum:1h-max,#4h-avg#)`
 
 ```java
 Input:
@@ -1458,10 +1458,10 @@ Output:
 Culls metrics based on the matching of a regular expression against the metric identifier.
 
 ```java
-EXCLUDE(<time_series>[,<time_series>]*,$regex)
+EXCLUDE(<time_series>[,<time_series>]*,#regex#)
 ```
 
-#####`Example: ECLUDE(-1d:scope:metricA:avg,-1d:scope:metricB:avg,$m*A)`
+#####`Example: ECLUDE(-1d:scope:metricA:avg,-1d:scope:metricB:avg,#m#*A)`
 ```java
 Input:
 [{
@@ -1512,15 +1512,15 @@ Output:
 Creates additional data points to fill gaps. The interval parameter specified the maximum gap allowed before inserting a new data point. The offset parameter specifies the offset applied to each datapoint applied after fill data points are generated. If after the offset is applied, a fill data point coincides with an existing data point, the fill data point is discarded. The value parameter specifies the numeric value for generated data points.
 
 ```java
-FILL(<time_series>[,<time_series>]*,$interval, $offset, $value)
+FILL(<time_series>[,<time_series>]*,#interval#, #offset#, #value#)
 ```
 
 The second form of the FILL function is used to generate a constant line.  Rather than filling one or more time series, the start and end parameters define the time range to be filled.  This form results in a single time series result.     
 
 ```Java
-FILL($start,$end,$interval, $offset, $value)`
+FILL(#start#,#end#,#interval#, #offset#, #value#)`
 
-#####`Example 1: FILL(-2d:-1d:scope:metricA:avg:4h-avg,$4h,$0m,$0)`
+#####`Example 1: FILL(-2d:-1d:scope:metricA:avg:4h-avg,#4h#,#0m#,#0#)`
 ```java
 Input:
 [{
@@ -1550,7 +1550,7 @@ Output:
   }
 }
 ```
-#####`Example 2: FILL($-1d,$-0d,$4h,$0m,$100)`
+#####`Example 2: FILL(#-1d#,#-0d#,#4h#,#0m#,#100#)`
 ```java
 Input:
 []
@@ -1576,11 +1576,11 @@ Output:
 Creates a constant line based on the calculated value. The interval parameter specified the maximum gap allowed before inserting a new data point. The offset parameter specifies the offset applied to each data point applied after fill data points are generated. If after the offset is applied, a fill data point coincides with an existing data point, The fill data point is discarded. The calculation type parameter specifies the numeric value  for generated data points based on the function selected. Supported calculation types are min, max, dev, p1...1000 (percentile).
 
 ```java
-FILL_CALCULATE(<time_series>[,<time_series>]*, $type, $interval, $offset)      
-FILL_CALCULATE(<time_series>[,<time_series>]*,$type)
+FILL_CALCULATE(<time_series>[,<time_series>]*, #type#, #interval#, #offset#)      
+FILL_CALCULATE(<time_series>[,<time_series>]*,#type#)
 ```
-#####`Example 1: FILL_CALCULATE(-2d:-1d:scope:metricA:avg:4h-avg,$4h,$0m,$p95)`     
-#####`Example 2: FILL_CALCULATE(-2d:-1d:scope:metricA:avg:4h-avg,$p95)`
+#####`Example 1: FILL_CALCULATE(-2d:-1d:scope:metricA:avg:4h-avg,#4h#,#0m#,#p95#)`     
+#####`Example 2: FILL_CALCULATE(-2d:-1d:scope:metricA:avg:4h-avg,#p95#)`
 
 ```java
 Input:
@@ -1673,11 +1673,11 @@ The limit parameter indicates the maximum number of time series to return.
 The type parameter indicates the type of evaluation to perform. Must be one of 'avg', 'min', 'max', 'recent'. All evaluation types consider all data points for a metric with the exception of 'recent' which only evaluates the most recent data point in the series. If null the value defaults to 'average'.     
 
 ```java
-HIGHEST(<time_series>[,<time_series>]*,$limit,$type)     
-HIGHEST(<time_series>[,<time_series>]*,$limit)
+HIGHEST(<time_series>[,<time_series>]*,#limit#,#type#)     
+HIGHEST(<time_series>[,<time_series>]*,#limit#)
 ```
 
-#####`Example: HIGHEST(-1d:scope:metric*:avg:1d-avg,$2,$recent)`
+#####`Example: HIGHEST(-1d:scope:metric*:avg:1d-avg,#2#,#recent#)`
 
 ```java
 Input:
@@ -1730,10 +1730,10 @@ Output:
 Retains metrics based on the matching of a regular expression against the metric identifier.
 
 ```java
-INCLUDE(<time_series>[,<time_series>]*,$regex)
+INCLUDE(<time_series>[,<time_series>]*,#regex#)
 ```
 
-#####`Example: INCLUDE(-1d:scope:metricA:avg,-1d:scope:metricB:avg,$m*A)`
+#####`Example: INCLUDE(-1d:scope:metricA:avg,-1d:scope:metricB:avg,#m#*A)`
 
 ```java
 Input:
@@ -1895,10 +1895,10 @@ Output:
 ##LIMIT
 Returns a subset input metrics in stale order from the heas of the list not to exceed the specified limit.
 ```java
-LIMIT(<time_series>[,<time_series>]*,$limit)
+LIMIT(<time_series>[,<time_series>]*,#limit#)
 ```
 
-#####`Example: LIMIT(-2d:-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,$1)`
+#####`Example: LIMIT(-2d:-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,#1#)`
 ```Java
 Input:
 [{
@@ -1949,10 +1949,10 @@ Output:
 ##LOG
 Calculates the logarithm according to the specified base.
 ```java
-LOG(<time_series>[,<time_series>]*,$base)
+LOG(<time_series>[,<time_series>]*,#base#)
 ```
 
-#####`Example: LOG(-1d:scope:metric:max:6h-avg,$10)`
+#####`Example: LOG(-1d:scope:metric:max:6h-avg,#10#)`
 ```java
 Input:
 [{
@@ -1991,11 +1991,11 @@ The limit parameter indicated the maximum number of time series to return.
 The type parameter indicates the type of evaluation to perform. Must be one of the following: avg, min, max, or recent. All evaluation types consider all data points for a metric with the exception of 'recent', which only evaluates the most recent data point in the series. If null the value defaults to 'average'.
 
 ```java
-LOWEST(<time_series>[,<time_series>]*,$limit,$type)     
-LOWEST(<time_series>[,<time_series>]*,$limit)
+LOWEST(<time_series>[,<time_series>]*,#limit#,#type#)     
+LOWEST(<time_series>[,<time_series>]*,#limit#)
 ```
 
-#####`Example: LOWEST(-1d:scope:metric*:avg:1d-avg,$2,$recent)`
+#####`Example: LOWEST(-1d:scope:metric*:avg:1d-avg,#2#,#recent#)`
 ```java
 Input:
 [{
@@ -2156,13 +2156,13 @@ Output:
 Evaluates input metics usinf amoging window. The interval soecifiess the wifht of the evaluation window and can be median or avg. If the type parameter is omitted, then the avg is used.
 
 ```java
-MOVING(<time_series>[,<time_series>]*,$interval, $type)
+MOVING(<time_series>[,<time_series>]*,#interval#, #type#)
 ```
 ```java
-MOVING(<time_series>[,<time_series>]*,$interval)
+MOVING(<time_series>[,<time_series>]*,#interval#)
 ```
 
-#####`Example: MOVING(-1d:scope:metric:avg:4h-max,$6h)`
+#####`Example: MOVING(-1d:scope:metric:avg:4h-max,#6h#)`
 
 ```java
 Input:
@@ -2202,13 +2202,13 @@ Output:
 Normalizes the data point values of time-series. If a normal constant is supplied, it is used as the unit normal otherwise, the unit normal is the sum of data point values at each time stamp.
 
 ```java
-NORMALIZE(<time_series>[,<time_series>]*,$unitnormal)
+NORMALIZE(<time_series>[,<time_series>]*,#unitnormal#)
 ```
 
 ```java
 NORMALIZE(<time_series>[,<time_series>]*)
 ```
-#####`Example: NORMALIZE(-1d:scope:metric:avg:4h-max,$10)`
+#####`Example: NORMALIZE(-1d:scope:metric:avg:4h-max,#10#)`
 ```java
 Input:
 [{
@@ -2389,13 +2389,13 @@ Output:
 Calculates the Nth percentile. If a window size is specified, each metric will be evaluated individually using the specified moving window. Otherwise, the set of data points across metrics at each given time stamp are evaluated resulting in a single metric result. The Nth percentile value must be between 0 and 100, inclusive.
 
 ```java
-PERCENTILE(<time_series>[,<time_series>]*,$npercent)
+PERCENTILE(<time_series>[,<time_series>]*,#npercent#)
 ```
 ```Java
-PERCENTILE(<time_series>[,<time_series>]*,$npercent,$interval)
+PERCENTILE(<time_series>[,<time_series>]*,#npercent#,#interval#)
 ```
 
-#####`Example: PERCENTILE(-1d:scope:metric[ABCD]:avg:1d-max,$95)`
+#####`Example: PERCENTILE(-1d:scope:metric[ABCD]:avg:1d-max,#95#)`
 ```java
 Input:
 [{
@@ -2444,7 +2444,7 @@ Output:
 }]
 ```
 
-#####`Example: PERCENTILE(-1d:scope:metric:avg:6h-max,$95,$1d)`
+#####`Example: PERCENTILE(-1d:scope:metric:avg:6h-max,#95#,#1d#)`
 ```java
 Input:
 [{
@@ -2476,9 +2476,9 @@ Output:
 Forward fills gaps with the last known value at the star (earliest occurring time) of the gap. The maximum gap size is specified using the interval parameter.
 
 ```java
-PROPAGATE(<time_series>[,<time_series>]*,$interval)
+PROPAGATE(<time_series>[,<time_series>]*,#interval#)
 ```
-#####`Example: PROPAGATE(-1d:scope:metric:avg:6h-max,$6h)`
+#####`Example: PROPAGATE(-1d:scope:metric:avg:6h-max,#6h#)`
 ```java
 Input:
 [{
@@ -2565,7 +2565,7 @@ Output:
 Calculates a product. If no multiplier is provided, the data point values of each time stamp for all but the first metric are multiplied into the data point value of the first metric. If a multiplier is provided as a value, it's multiplied into each data point in the set of input metrics. If a multiplier is provided as a constant "UNION", the data point values of each time stamp for all but the first metric are multiplied into the data point value of the first metric, and all data points that do not share any common timestamp will be left as is in the first metric.
 
 ```java
-SCALE(<time_series>[,<time_series>]*,$multiplier)
+SCALE(<time_series>[,<time_series>]*,#multiplier#)
 ```
 ```Java
 SCALE(<time_series>[,<time_series>]*)
@@ -2618,7 +2618,7 @@ Output:
   }
 }]
 ```
-#####`Example: SCALE(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,$1)`
+#####`Example: SCALE(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,#1#)`
 ```java
 Input:
 [{
@@ -2764,10 +2764,10 @@ Output:
 Shifts the time stamp for each data point by the specified constant.
 
 ```java
-SHIFT(<time_series>[,<time_series>]*,$interval)
+SHIFT(<time_series>[,<time_series>]*,#interval#)
 ```
 
-#####`Example: SHIFT(-1d:scope:metric:avg:4h-avg,$4h)`
+#####`Example: SHIFT(-1d:scope:metric:avg:4h-avg,#4h#)`
 ```java
 Input:
 [{
@@ -2805,10 +2805,10 @@ Sorat a list of metrics. The required type parameter can be one maxima, minima, 
 The maxima sort uses the maximum value of all the data points in each series to perform the sort. Likewise, the minima sort uses the minimum value from all the data points in each series. The deviation sort uses the standard deviation calculated for each series to perform the sort. The name sort uses the metric identifier to perform the sort.
 
 ```java
-SORT(<time_series>[,<time_series>]*,$type,$order,$limit)
+SORT(<time_series>[,<time_series>]*,#type#,#order#,#limit#)
 ```
 
-#####`Example:SORT(-1d:scope:metric[AB]:avg:4h-avg,$name,$descending)`
+#####`Example:SORT(-1d:scope:metric[AB]:avg:4h-avg,#name#,#descending#)`
 ```java
 Input:
 [{
@@ -2872,7 +2872,7 @@ Output:
 ##SUM
 Calculates an arithmetic sum. If no added is provided, the data point values of each time stamp are summed if they share a common timestamp. If an addend is provided as value, it is added to each overlapping data point in the set of input metrics. If an addend is provided as constant 'UNION', the data point values of each time stamp are summed regardless if they share a common timestamp.
 ```java
-SUM(<time_series>[,<time_series>]*,$addend)
+SUM(<time_series>[,<time_series>]*,#addend#)
 ```
 ```Java
 SUM(<time_series>[,<time_series>]*)
@@ -2925,7 +2925,7 @@ Output:
   }
 }]
 ```
-#####`Example: SUM(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,$1)`
+#####`Example: SUM(-1d:scope:metricA:avg:4h-avg,-1d:scope:metricB:avg:4h-avg,#1#)`
 ```java
 Input:
 [{
