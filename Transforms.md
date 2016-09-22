@@ -2800,12 +2800,12 @@ Output:
 ```
 
 ##SORT
-Sorat a list of metrics. The required type parameter can be one maxima, minima, name, or dev. The required order parameter must be one of ascending or descending. The optional limit parameter indicates the maximum number of series to return. If the limit parameter is omitted, all results are returned.      
+Sorts a list of metrics. The required type parameter can be one maxima, minima, name, or dev. The required order parameter must be one of ascending or descending. The optional limit parameter indicates the maximum number of series to return. If the limit parameter is omitted, all results are returned.      
 
 The maxima sort uses the maximum value of all the data points in each series to perform the sort. Likewise, the minima sort uses the minimum value from all the data points in each series. The deviation sort uses the standard deviation calculated for each series to perform the sort. The name sort uses the metric identifier to perform the sort.
 
 ```java
-SORT(<time_series>[,<time_series>]*,#type#,#order#,#limit#)
+SORT(<time_series>[,<time_series>]*,#limit#,#type#,#order#)
 ```
 
 #####`Example:SORT(-1d:scope:metric[AB]:avg:4h-avg,#name#,#descending#)`
