@@ -24,6 +24,7 @@
 
 [Transforms](Transforms)     
 [Web Service API](Web Service API)  
+  * [Code Examples](Code Examples)
   * [/alerts](Alerts Resource)
   * [/annotations](Annotation Resource)
   * [/audit](Audit Resource)
