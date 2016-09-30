@@ -1675,14 +1675,16 @@ Groups different metrics together using the provided regular expression (java ca
 GROUPBY(<time_series>[,<time_series>]*, #capturing_group_regex#, #TRANSFORM_T#, #constant_for_transformT#[,#constant_for_transformT#])
 ```
 
-#####`Example 1: GROUPBY(-2d:-1d:scope:metricA:avg,-2d:-1d:scope:metricB:avg,#(metric[A-Z])#, #SUM#, #union#)`
+#####`Example 1: GROUPBY(-2d:-1d:scope:metricA{host=*}:avg,#(myhost[1-9])#, #SUM#, #union#)`
 
 ```java
 Input:
 [{
   "scope": "scope",
   "metric": "metricA",
-  "tags": {},
+  "tags": {
+      host: "myhost1-1.mycompany.net"
+   },
   "namespace": null,
   "datapoints": {
     "1444377600000": "1",
@@ -1691,8 +1693,34 @@ Input:
   }
 },{
   "scope": "scope",
-  "metric": "metricB",
-  "tags": {},
+  "metric": "metricA",
+  "tags": {
+      host: "myhost1-2.mycompany.net"
+   },
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {
+      host: "myhost2-1.mycompany.net"
+   },
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "10",
+    "1444392000000": "20",
+    "1444406400000": "30",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {
+      host: "myhost2-2.mycompany.net"
+   },
   "namespace": null,
   "datapoints": {
     "1444377600000": "10",
@@ -1702,17 +1730,27 @@ Input:
 }]
 
 Output:
-{
+[{
   "scope": "SUM",
   "metric": "result",
   "tags": {},
   "namespace": null,
   "datapoints": {
-    "1444377600000": "11",
-    "1444392000000": "22",
-    "1444406400000": "33",
+    "1444377600000": "2",
+    "1444392000000": "4",
+    "1444406400000": "6",
   }
-}
+},{
+  "scope": "SUM",
+  "metric": "result",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "20",
+    "1444392000000": "40",
+    "1444406400000": "60",
+  }
+}]
 ```
 
 ##HIGHEST
