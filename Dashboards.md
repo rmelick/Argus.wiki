@@ -125,6 +125,21 @@ This element specifies the metric query with which to populate the parent elemen
   <!-- additional ag-option, ag-metric, ag-flags elements -->
 </ag-chart>
 ```
+
+### ag-flags
+This element specifies the annotation query with which to populate the parent element with.
+  * *name* - The identifier of the element which must be unique from other sibling ag-flags elements.
+  * *CONTENT* - The body content of the element specifies the annotation query with which to populate the parent element with.  This content can contain parameter placeholders of the form '$<parameterName>$'.  Such placeholders will be replaced with the corresponding control values.
+
+```HTML
+<ag-chart name='myChart'>
+  <ag-flags name='myFlags'
+    $start$:$end$:myScope:myMetric:myType:aUser
+  </ag-flags>
+  <!-- additional ag-option, ag-metric, ag-flags elements -->
+</ag-chart>
+```
+
 ##Delete a Dashboard
 You must be logged in as a user with appropriate permissions to delete a dashboard. Select the dashboard from the dashboard list, and click **Delete**. 
 
