@@ -42,6 +42,7 @@ Currently, Argus supports line charts, area charts, and tabular charts. We encou
 |\<ag-option/\>| Options for a chart or a table|
 |\<ag-metric/\>| Time-series displayed on a chart or table|
 |\<ag-flags/\>| Defines annotations| 
+|\<ag-status-indicator/\>| Defines a go/nogo stoplight indicator|
 
 ### ag-dashboard
 This tag must encapsulate the entire dashboard markup.  It is required.
@@ -138,6 +139,18 @@ This element specifies the annotation query with which to populate the parent el
   </ag-flags>
   <!-- additional ag-option, ag-metric, ag-flags elements -->
 </ag-chart>
+```
+
+### ag-status-indicator
+This element defines a stoplight indicator visual element that renders red, orange or green based on the most recent datapoint of the nested ag-metric element.  For values above the 'hi' attribute, the component will render green.  For values below the 'lo' attribute, the component will render red.  For all other values, the component will render orange.  Since only the most recent datapoint is considered, queries that return a single datapoint should be used.  Downsampling is a common way to achieve this.
+  * *name* - The identifier for the indicator element which must be unique from all other indicator identifiers.
+  * *hi* - The value for which the element will show <color='green'>GREEN</color> status if the most recent datapoint value of the nested ag-metric element is above this value.
+  * *lo* - The value for which the element will show <color='red'>RED</color> status if the most recent datapoint value of the nested ag-metric element is below this value.
+
+```HTML
+<ag-status-indicator name='myIndicator' hi='99.9' lo='99.0'>
+  <!-- a nested ag-metric element -->
+</ag-status-indicator>
 ```
 
 ##Delete a Dashboard
