@@ -80,13 +80,35 @@ This tag provides a submit button that when clicked will re-render the dashboard
 ```
 
 ### ag-chart
-This control renders a chart containing data for all nested ag-metric and ag-tag elements.
+This control renders a chart containing data for all nested ag-option, ag-metric and ag-tag elements.
   * *name* - The identifier for the chart which must be unique from all other ag-chart elements.
   * *type* - The type of chart to render, which can be either 'line' or 'area'.
 
 ```HTML
 <ag-chart name='myChart' type='area'>
+  <!-- One or more nested ag-option,ag-metric or ag-flags elements -->
+</ag-chart>
+```
+
+### ag-table
+This control renders a table containing data for all nested ag-metric and ag-tag elements.
+  * *name* - The identifier for the chart which must be unique from all other ag-chart elements.
+
+```HTML
+<ag-table name='myTable'>
   <!-- One or more nested ag-metric or ag-flags elements -->
+</ag-chart>
+```
+
+### ag-option
+This control sets specific chart options to control chart rendering.  The supported options are specific to the charting engine which is highcharts.
+  * *name* - The dot delimited path identifier to the option for which the value will be set.
+  * *value* - The value of the option being set.
+
+```HTML
+<ag-chart name='myChart'>
+  <ag-option name='title.text' value='My Title"></ag-option>
+  <!-- other ag-option,ag-metric or ag-flags elements -->
 </ag-chart>
 ```
 
