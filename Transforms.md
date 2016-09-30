@@ -1669,7 +1669,7 @@ Output:
 ```
 
 ##GROUPBY
-Groups different metrics together using the provided regular expression (java capturing group regular expression) and then perform the provided Transform on the grouped set of metrics.
+Groups different metrics together using the provided regular expression (java capturing group regular expression) and then perform the provided Transform on the grouped set of metrics. This transform takes a regular expression as a parameter which is used to group metrics. It also takes another Transform as a parameter which is used to operate on the grouped metrics. The Transform parameter is then followed by constants that would be needed in order to successfully perform the Transform. 
 
 ```java
 GROUPBY(<time_series>[,<time_series>]*, #capturing_group_regex#, #TRANSFORM_T#, #constant_for_transformT#[,#constant_for_transformT#])
