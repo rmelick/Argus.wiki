@@ -32,7 +32,7 @@ In the syntax examples, the <time_series> token represents the result of either 
 |[FILL](#fill) | Creates additional data points to fill gaps.|
 |[FILL_CALCULATE](#fill_calculate)| Creates constant line based on the calculated value.|
 |[GROUP](#group)|Calculates the union of all data points of time series that match the regular exception. Also, having the time periods that calculate overlap as the intersection of the time series. |
-|[GROUPBY](#groupby)| Groups metrics together and then evaluates them using the transform provided. |
+|[GROUPBY](#groupby)| Groups metrics together and perform operations on the grouped set of metrics. |
 |[HIGHEST](#highest)| Evaluates all input metrics based on an evaluation of the metric data point values, returning top metrics having the highest evaluated value.|
 |[INCLUDE](#include)| Retains metrics based on the matching of a regular expression against the metrics identifier.|
 |[INTEGRAL](#integral)| Calculates the discrete time integral.|
