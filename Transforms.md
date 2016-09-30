@@ -32,6 +32,7 @@ In the syntax examples, the <time_series> token represents the result of either 
 |[FILL](#fill) | Creates additional data points to fill gaps.|
 |[FILL_CALCULATE](#fill_calculate)| Creates constant line based on the calculated value.|
 |[GROUP](#group)|Calculates the union of all data points of time series that match the regular exception. Also, having the time periods that calculate overlap as the intersection of the time series. |
+|[GROUPBY](#groupby)| Groups metrics together and then evaluates them using the transform provided. |
 |[HIGHEST](#highest)| Evaluates all input metrics based on an evaluation of the metric data point values, returning top metrics having the highest evaluated value.|
 |[INCLUDE](#include)| Retains metrics based on the matching of a regular expression against the metrics identifier.|
 |[INTEGRAL](#integral)| Calculates the discrete time integral.|
@@ -1663,6 +1664,53 @@ Output:
     "1444392000000": "2",
     "1444406400000": "3",
     "1444420800000": "3",
+  }
+}
+```
+
+##GROUPBY
+Groups different metrics together using the provided regular expression (java capturing group regular expression) and then perform the provided Transform on the grouped set of metrics.
+
+```java
+GROUPBY(<time_series>[,<time_series>]*, #capturing_group_regex#, #TRANSFORM_T#, #constant_for_transformT#[,#constant_for_transformT#])
+```
+
+#####`Example 1: GROUPBY(-2d:-1d:scope:metricA:avg,-2d:-1d:scope:metricB:avg,#(metric[A-Z])#, #SUM#, #union#)`
+
+```java
+Input:
+[{
+  "scope": "scope",
+  "metric": "metricA",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "1",
+    "1444392000000": "2",
+    "1444406400000": "3",
+  }
+},{
+  "scope": "scope",
+  "metric": "metricB",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "10",
+    "1444392000000": "20",
+    "1444406400000": "30",
+  }
+}]
+
+Output:
+{
+  "scope": "SUM",
+  "metric": "result",
+  "tags": {},
+  "namespace": null,
+  "datapoints": {
+    "1444377600000": "11",
+    "1444392000000": "22",
+    "1444406400000": "33",
   }
 }
 ```
