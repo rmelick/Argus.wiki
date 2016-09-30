@@ -1676,6 +1676,7 @@ GROUPBY(<time_series>[,<time_series>]*, #capturing_group_regex#, #TRANSFORM_T#, 
 ```
 
 #####`Example 1: GROUPBY(-2d:-1d:scope:metricA{host=*}:avg,#(myhost[1-9])#, #SUM#, #union#)`
+The above example returns 4 different timeseries as show below in the Input section. The capturing group regex in the above example specifies that we want to capture anything that contains myhost followed by a number between 1 and 9. For the given 4 timeseries, this would then create 2 different groups, one for myhost1 (for the first and second metric) and another for myhost2 (for the third and fourth metric). Once the timeseries are grouped, we then perform the SUM operation on each group and return the result for each group. Hence the Output section contains 2 timeseries, one for each group. 
 
 ```java
 Input:
