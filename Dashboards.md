@@ -34,11 +34,42 @@ Currently, Argus supports line charts, area charts, and tabular charts. We encou
 |Tag|Description|
 |---|---|
 |\<ag-dashboard/\>| Defines the dashboard    |
+|\<ag-date/\>| Defines a date input control |
+|\<ag-text/\>| Defines a text input control |
 |\<ag-chart/\>| Defines a chart of the dashboard|
 |\<ag-table/\>| Defines metric data in a tabular format|
 |\<ag-option/\>| Options for a chart or a table|
 |\<ag-metric/\>| Time-series displayed on a chart or table|
 |\<ag-flags/\>| Defines annotations| 
+
+### ag-dashboard
+This tag must encapsulate the entire dashboard markup.  It is required.
+
+```HTML
+<ag-dashboard>
+   <!-- your dashboard content -->
+</ag-dashboard>
+```
+
+### ag-date
+This tag provides an input control to capture time and date information that can be used to parameterize your dashboard.
+  * *name* (required) - The name of the variable to store the control value.  This is the name that will be used in the parameterized portions of you dashboard.
+  * *label* (required) - The descriptive label to be rendered alongside the control.
+  * *default* (required) - The default value to use.  Can be a relative date such as '-7d' or a date time string such as '8/28/16 12:00 AM'.
+
+```HTML
+<ag-date name='start' label='Updated Start Date' default='-7d'></ag-date>
+```
+
+### ag-text
+This tag provides an input control to capture arbitrary text data that can be used to parameterize your dashboard.
+  * *name* (required) - The name of the variable to store the control value.  This is the name that will be used in the parameterized portions of you dashboard.
+  * *label* (required) - The descriptive label to be rendered alongside the control.
+  * *default* (required) - The default value to use.
+
+```HTML
+<ag-text name='host' label='Hostname' default='myhost.mycompany.com'></ag-text>
+```
 
 ##Delete a Dashboard
 You must be logged in as a user with appropriate permissions to delete a dashboard. Select the dashboard from the dashboard list, and click **Delete**. 
