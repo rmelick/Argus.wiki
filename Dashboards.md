@@ -54,9 +54,9 @@ This tag must encapsulate the entire dashboard markup.  It is required.
 
 ### ag-date
 This tag provides an input control to capture time and date information that can be used to parameterize your dashboard.
-  * *name* (required) - The name of the variable to store the control value.  This is the name that will be used in the parameterized portions of you dashboard.
-  * *label* (required) - The descriptive label to be rendered alongside the control.
-  * *default* (required) - The default value to use.  Can be a relative date such as '-7d' or a date time string such as '8/28/16 12:00 AM'.
+  * *name* - The name of the variable to store the control value.  This is the name that will be used in the parameterized portions of you dashboard.
+  * *label* - The descriptive label to be rendered alongside the control.
+  * *default* - The default value to use.  Can be a relative date such as '-7d' or a date time string such as '8/28/16 12:00 AM'.
 
 ```HTML
 <ag-date name='start' label='Updated Start Date' default='-7d'></ag-date>
@@ -64,9 +64,9 @@ This tag provides an input control to capture time and date information that can
 
 ### ag-text
 This tag provides an input control to capture arbitrary text data that can be used to parameterize your dashboard.
-  * *name* (required) - The name of the variable to store the control value.  This is the name that will be used in the parameterized portions of you dashboard.
-  * *label* (required) - The descriptive label to be rendered alongside the control.
-  * *default* (required) - The default value to use.
+  * *name* - The name of the variable to store the control value.  This is the name that will be used in the parameterized portions of you dashboard.
+  * *label* - The descriptive label to be rendered alongside the control.
+  * *default* - The default value to use.
 
 ```HTML
 <ag-text name='host' label='Hostname' default='myhost.mycompany.com'></ag-text>
@@ -77,6 +77,17 @@ This tag provides a submit button that when clicked will re-render the dashboard
 
 ```HTML
 <ag-submit></ag-submit>
+```
+
+### ag-chart
+This control renders a chart containing data for all nested ag-metric and ag-tag elements.
+  * *name* - The identifier for the chart which must be unique from all other ag-chart elements.
+  * *type* - The type of chart to render, which can be either 'line' or 'area'.
+
+```HTML
+<ag-chart name='myChart' type='area'>
+  <!-- One or more nested ag-metric or ag-flags elements -->
+</ag-chart>
 ```
 
 ##Delete a Dashboard
