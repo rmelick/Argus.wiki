@@ -36,6 +36,7 @@ Currently, Argus supports line charts, area charts, and tabular charts. We encou
 |\<ag-dashboard/\>| Defines the dashboard    |
 |\<ag-date/\>| Defines a date input control |
 |\<ag-text/\>| Defines a text input control |
+|\<ag-submit/\>| Defines a submit button that when clicked will re-render the dashboard |
 |\<ag-chart/\>| Defines a chart of the dashboard|
 |\<ag-table/\>| Defines metric data in a tabular format|
 |\<ag-option/\>| Options for a chart or a table|
@@ -69,6 +70,13 @@ This tag provides an input control to capture arbitrary text data that can be us
 
 ```HTML
 <ag-text name='host' label='Hostname' default='myhost.mycompany.com'></ag-text>
+```
+
+### ag-submit
+This tag provides a submit button that when clicked will re-render the dashboard using the current values of any input controls.
+
+```HTML
+<ag-submit></ag-submit>
 ```
 
 ##Delete a Dashboard
