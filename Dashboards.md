@@ -84,6 +84,7 @@ This tag provides a submit button that when clicked will re-render the dashboard
 This control renders a chart containing data for all nested ag-option, ag-metric and ag-tag elements.
   * *name* - The identifier for the chart which must be unique from all other ag-chart elements.
   * *type* - The type of chart to render, which can be either 'line' or 'area'.
+  * *smallChart* - If set to true, will render as a minimalistic spark line chart.
 
 ```HTML
 <ag-chart name='myChart' type='area'>
