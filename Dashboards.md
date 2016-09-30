@@ -107,11 +107,24 @@ This control sets specific chart options to control chart rendering.  The suppor
 
 ```HTML
 <ag-chart name='myChart'>
-  <ag-option name='title.text' value='My Title"></ag-option>
+  <ag-option name='title.text' value='My Title'></ag-option>
   <!-- other ag-option,ag-metric or ag-flags elements -->
 </ag-chart>
 ```
 
+### ag-metric
+This element specifies the metric query with which to populate the parent element with.
+  * *name* - The identifier of the element which must be unique from other sibling ag-metric elements.
+  * *CONTENT* - The body content of the element specifies the metric query with which to populate the parent element with.  This content can contain parameter placeholders of the form '$<parameterName>$'.  Such placeholders will be replaced with the corresponding control values.
+
+```HTML
+<ag-chart name='myChart'>
+  <ag-metric name='myMetric'
+    SUM($start$:$end$:myScope:myMetric:min)
+  </ag-metric>
+  <!-- additional ag-option, ag-metric, ag-flags elements -->
+</ag-chart>
+```
 ##Delete a Dashboard
 You must be logged in as a user with appropriate permissions to delete a dashboard. Select the dashboard from the dashboard list, and click **Delete**. 
 
