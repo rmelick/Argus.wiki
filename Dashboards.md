@@ -117,6 +117,8 @@ This control sets specific chart options to control chart rendering.  The suppor
 ### ag-metric
 This element specifies the metric query with which to populate the parent element with.
   * *name* - The identifier of the element which must be unique from other sibling ag-metric elements.
+  * *seriesName* - Optional attribute that sets the series name.  This name is applied to all series returned by the query so best to use it for queries that are known to return a single time series.
+  * *seriesColor* - Optional attribute that sets the series color.  This color is applied to all series returned by the query so best to use it for queries that are known to return a single time series.  Can be a symbolic color name such as 'green', 'blue' or can be a hex RGB value such as '#EEDD11'.
   * *CONTENT* - The body content of the element specifies the metric query with which to populate the parent element with.  This content can contain parameter placeholders of the form '$<parameterName>$'.  Such placeholders will be replaced with the corresponding control values.
 
 ```HTML
