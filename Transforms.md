@@ -378,6 +378,15 @@ Output:
   }
 }
 ```
+##ANOMALY_STL
+
+Performs a seasonal trend decomposition and returns the probability that each point is an anomaly based on the residual component.  With no options supplied, the default season is the entire time series and the result is the anomaly score.  If specified, the season size is the season size as a fraction of a single calendar year.  For example a season of a single day would be specified as #365# and a season of one week would be #52#.  Specifying #anomalyScore# results in the normalized anomaly score where as #resid# results in the corresponding residuals.
+
+```java
+ANOMALY_STL(<time_series>)
+ANOMALY_STL(<time_series>, #seasonsize#, #resid#)
+ANOMALY_STL(<time_series>, #seasonsize#, #anomalyScore#)
+```
 
 ##ANOMALY_RPCA
 
