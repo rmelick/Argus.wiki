@@ -14,6 +14,7 @@ In the syntax examples, the <time_series> token represents the result of either 
 |[ANOMALY_DENSITY](#anomaly_density) | Calculates an anomaly score for each data point based on the probability density (PDF) of the data point value. |
 |[ANOMALY_KMEANS](#anomaly_kmeans) | Calculates an anomaly score for each data point using a K-Means clustering of the metric data. |
 |[ANOMALY_RPCA](#anomaly_rpca) | Calculates an anomaly score for each data point using RPCA for detecting anomalies in seasonal data. |
+|[ANOMALY_STL](#anomaly_stl) | Performs a seasonal trend decomposition and returns the probability that each point is an anomaly based on the residual component. |
 |[ANOMALY_ZSCORE](#anomaly_zscore) | Calculates an anomaly score for each data point based on the z-score of the data point value. |
 |[AVERAGE](#average)   |Calculates the average of all values at each time stamp.   |
 |[BELOW](#below)    |Culls all input metrics whose set of data point values are not below the numerical limit. |
