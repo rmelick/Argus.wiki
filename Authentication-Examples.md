@@ -1,4 +1,7 @@
 # Argus Web
+This short screencast demonstrates how to login and logout of Argus using the web interface.
+
+<kbd>![](https://raw.githubusercontent.com/wiki/SalesforceEng/Argus/images/login.gif)</kbd>
 
 # Argus SDK  
 This simple example instantiates an instance of the Argus service and performs a login and logout.
