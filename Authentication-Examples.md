@@ -7,9 +7,9 @@ This simple example instantiates an instance of the Argus service and performs a
 int maxConnections = 10;
 try (
     ArgusService service = ArgusService.getInstance(
-    "https://argus.mycompany.com/argusws",
-    maxConnections)
-  ) {
+      "https://argus.mycompany.com/argusws",
+      maxConnections)
+) {
     service.getAuthService().login("aUsername", "aPassword");
     /* perform some other service operations */
     service.getAuthService().logout();
