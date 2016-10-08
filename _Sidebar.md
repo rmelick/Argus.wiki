@@ -8,7 +8,6 @@
 [Dashboards](Dashboards)        
 [Metrics](Metrics)     
 [Namespaces](Namespaces)     
-     
 ###[Data Model](Data Model)    
   [Alert](Alert)       
   [Annotation](Annotation)         
@@ -22,12 +21,9 @@
   [Notification](Notification)        
   [Trigger](Trigger)                           
   [User](User)     
-
-###[Transforms](Transforms)
-     
+###[Transforms](Transforms)  
+###[Code Examples & Screencasts](Code-Examples-&-Screencasts)  
 ###[Web Service API](Web Service API)  
- [Code Examples & Screencasts](Code-Examples-&-Screencasts)     
- Endpoints
    * [/alerts](Alerts Resource)
    * [/annotations](Annotation Resource)     
    * [/audit](Audit Resource)
@@ -41,5 +37,4 @@
    * [/metrics](Metrics Resource)
    * [/namespace](Namespace Resource)
    * [/users](Users Resource)       
-
 [Contributing](Contributing)   
