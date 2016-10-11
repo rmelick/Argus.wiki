@@ -1830,7 +1830,7 @@ Retains metrics based on the matching of a regular expression against the metric
 INCLUDE(<time_series>[,<time_series>]*,#regex#)
 ```
 
-#####`Example: INCLUDE(-1d:scope:metricA:avg,-1d:scope:metricB:avg,#m#*A)`
+#####`Example: INCLUDE(-1d:scope:metricA:avg,-1d:scope:metricB:avg,#m*A#)`
 
 ```java
 Input:
