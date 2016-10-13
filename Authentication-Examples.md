@@ -1,3 +1,6 @@
+[Examples & Screencasts](Code-Examples-&-Screencasts)
+***
+
 # Argus Web
 This short screencast demonstrates how to login and logout of Argus using the web interface.
 
