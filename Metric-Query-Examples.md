@@ -16,7 +16,7 @@ try (
       new String[] {
         "-1d:TestScope:TestMetric:TestNamespace{TestTag=TagValue}:sum"
     });
-    List<Metric> result = service.getMetricService.getMetrics(expressions);
+    List<Metric> result = service.getMetricService().getMetrics(expressions);
     service.getAuthService().logout();
 }
 ```
