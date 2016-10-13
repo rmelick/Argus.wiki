@@ -15,7 +15,7 @@ try (
 ) {
     service.getAuthService().login("aUsername", "aPassword");
     List<Metric> metrics = createMetricObjects();
-    PutResult result = metricService.putMetrics(metrics);
+    PutResult result = service.getMetricService().putMetrics(metrics);
     System.out.println(
       MessageFormat.format(
               "Succeeded: {0}, Failed: {1}.",
