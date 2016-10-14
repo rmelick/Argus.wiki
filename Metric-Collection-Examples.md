@@ -26,3 +26,30 @@ try (
     service.getAuthService().logout();
 }
 ```
+
+# Curl  
+This simple example uses curl to post a single metric having a single datapoint.
+
+```bash
+#!/bin/bash
+payload='[  
+   {  
+      "scope":"TestScope",
+      "metric":"TestMetric",
+      "tags":{  
+         "TestTag":"TagValue"
+      },
+      "datapoints":{  
+         "1476422377000":"4364764952043520"
+      }
+   }
+]'
+
+curl -c .cookiejar -H "Content-Type: application/json" \
+    -X POST -d '{"username":"aUsername","password":"aPassword"}' \
+    https://argus.mycompany.com/argusws/auth/login
+curl -c .cookiejar -H "Content-Type: application/json" \
+    -X POST -d "$payload" \
+    https://argus.mycompany.com/argusws/collection/metrics
+curl -c .cookiejar https://argus.mycompany.com/argusws/auth/logout
+```
