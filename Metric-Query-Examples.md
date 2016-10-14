@@ -26,3 +26,18 @@ try (
     service.getAuthService().logout();
 }
 ```
+
+# Curl  
+This simple example uses curl to retrieve data for the given expression
+over the trailing day.
+
+```bash
+#!/bin/bash
+BASEURL=https://argus.mycompany.com/argusws
+curl -c .cookiejar -H "Content-Type: application/json" \
+    -X POST -d '{"username":"aUsername","password":"aPassword"}' \
+    $BASEURL/auth/login
+curl -c .cookiejar \
+    $BASEURL/metrics?expression=-1d:TestScope:TestMetric:sum
+curl -c .cookiejar $BASEURL/auth/logout
+```
