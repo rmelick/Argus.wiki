@@ -2,7 +2,7 @@
 ***
 
 # Argus Web
-**_Collection of metric data is not supported within the web interface, only the web_
+**_Collection of event data is not supported within the web interface, only the web_
 _services._**
 
 # Argus SDK  
