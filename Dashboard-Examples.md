@@ -2,9 +2,9 @@
 ***
 
 # Argus SDK  
-This simple example illustrates how to create a new alert, trigger and notifier.
-Alerts can have one or more notifiers and one or more triggers with a many to
-many mapping between the two.  Take note of the call to the `linkTrigger` method. 
+This simple example illustrates how to create a dashboard.  While in this example,
+the markup is provided as a constant, users will likely will generate content
+using an HTML document framework of their choice. 
 
 ```Java
 int maxConnections = 10;
