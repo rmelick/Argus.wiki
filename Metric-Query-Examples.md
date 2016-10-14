@@ -1,6 +1,12 @@
 [Examples & Screencasts](Code-Examples-&-Screencasts)
 ***
 
+# Argus Web
+This short screencast demonstrates how to perform a simple metric query using the discovery
+lookup.
+
+<kbd>![](https://raw.githubusercontent.com/wiki/SalesforceEng/Argus/images/metricquery.gif)</kbd>
+
 # Argus SDK  
 This simple example illustrates how to retrieve metrics.
 
