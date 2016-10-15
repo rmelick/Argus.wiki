@@ -2,6 +2,10 @@
 ***
 
 # Argus Web
+This example illustrates how to display event annotations alongside metrics within your 
+dashboards.  The use of the `ag-flags` element containing an annotation query, will retrieve
+the events of interest to display on your chart.
+
 <kbd>![](https://raw.githubusercontent.com/wiki/SalesforceEng/Argus/images/eventquery.gif)</kbd>
 
 # Argus SDK  
