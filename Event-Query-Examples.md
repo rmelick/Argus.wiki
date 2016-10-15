@@ -1,6 +1,9 @@
 [Examples & Screencasts](Code-Examples-&-Screencasts)
 ***
 
+# Argus Web
+<kbd>![](https://raw.githubusercontent.com/wiki/SalesforceEng/Argus/images/eventquery.gif)</kbd>
+
 # Argus SDK  
 This simple example illustrates how to retrieve annotations.
 
