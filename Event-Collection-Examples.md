@@ -30,3 +30,37 @@ try (
     service.getAuthService().logout();
 }
 ```
+
+# Curl  
+This simple example uses curl to post a single event.
+
+```bash
+#!/bin/bash
+BASEURL=https://argus.mycompany.com/argusws
+payload='[{
+  "scope": "TestScope",
+  "metric": "TestMetric",
+  "tags": {
+    "TestTag": "TestValue"
+  },
+  "source": "TestSource",
+  "id": "TestID-0001",
+  "timestamp": 1476490800000,
+  "type": "TestType",
+  "fields": {
+    "Event Name": "TestName",
+    "Notification Name": "TestNotification",
+    "Trigger Name": "TestTrigger",
+    "user": "aUsername",
+    "Notification status": "TestStatus"
+  }
+}]'
+
+curl -c .cookiejar -b .cookiejar -H "Content-Type: application/json" \
+    -X POST -d '{"username":"aUsername","password":"aPassword"}' \
+    $BASEURL/auth/login
+curl -c .cookiejar -b .cookiejar -H "Content-Type: application/json" \
+    -X POST -d "$payload" \
+    $BASEURL/collection/annotations
+curl -c .cookiejar -b .cookiejar $BASEURL/auth/logout
+```
