@@ -36,10 +36,10 @@ over the trailing day.
 ```bash
 #!/bin/bash
 BASEURL=https://argus.mycompany.com/argusws
-curl -c .cookiejar -H "Content-Type: application/json" \
+curl -c .cookiejar -b .cookiejar -H "Content-Type: application/json" \
     -X POST -d '{"username":"aUsername","password":"aPassword"}' \
     $BASEURL/auth/login
-curl -c .cookiejar \
+curl -c .cookiejar -b .cookiejar \
     $BASEURL/annotations?expression=-1d:TestScope:TestMetric{TestTag=TestValue}:TestType
-curl -c .cookiejar $BASEURL/auth/logout
+curl -c .cookiejar -b .cookiejar $BASEURL/auth/logout
 ```
