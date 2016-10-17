@@ -29,9 +29,9 @@ login method.
 
 ```bash
 #!/bin/bash
-curl -c .cookiejar -H "Content-Type: application/json" \
+curl -c .cookiejar -b .cookiejar -H "Content-Type: application/json" \
     -X POST -d '{"username":"aUsername","password":"aPassword"}' \
     https://argus.mycompany.com/argusws/auth/login
 # perform some other service operations */
-curl -c .cookiejar https://argus.mycompany.com/argusws/auth/logout
+curl -c .cookiejar -b .cookiejar https://argus.mycompany.com/argusws/auth/logout
 ```
