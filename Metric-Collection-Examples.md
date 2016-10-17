@@ -49,11 +49,11 @@ payload='[
    }
 ]'
 
-curl -c .cookiejar -H "Content-Type: application/json" \
+curl -c .cookiejar -b .cookiejar -H "Content-Type: application/json" \
     -X POST -d '{"username":"aUsername","password":"aPassword"}' \
     https://argus.mycompany.com/argusws/auth/login
-curl -c .cookiejar -H "Content-Type: application/json" \
+curl -c .cookiejar -b .cookiejar -H "Content-Type: application/json" \
     -X POST -d "$payload" \
     https://argus.mycompany.com/argusws/collection/metrics
-curl -c .cookiejar https://argus.mycompany.com/argusws/auth/logout
+curl -c .cookiejar -b .cookiejar https://argus.mycompany.com/argusws/auth/logout
 ```
