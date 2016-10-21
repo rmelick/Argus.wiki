@@ -1,6 +1,11 @@
 [Examples & Screencasts](Code-Examples-&-Screencasts)
 ***
 
+# Argus Web
+This example illustrates how to create a simple dashboard containing a single chart.
+
+<kbd>![](https://raw.githubusercontent.com/wiki/SalesforceEng/Argus/images/dashboard.gif)</kbd>
+
 # Argus SDK  
 This simple example illustrates how to create a dashboard.  While in this example,
 the markup is provided as a constant, users will likely will generate content
