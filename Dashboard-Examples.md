@@ -32,3 +32,34 @@ try (
     service.getAuthService().logout();
 }
 ```
+
+# Curl
+
+This example shows how to create a simple dashboard displaying a single chart using curl.
+
+```bash
+#!/bin/bash
+BASEURL=https://argus.mycompany.com/argusws
+
+dashboardJS='{
+  "name":"TestDashboard",
+  "description":"A new dashboard",
+  "shared":false,
+  "content":"
+    <ag-dashboard>\n
+      <ag-chart name="ArgusChart">\n
+        <ag-metric name="ArgusMetric">\n
+          -1d:TestScope:TestMetric:min\n
+        </ag-metric>\n
+      </ag-chart>\n
+    </ag-dashboard>\n
+  "
+}'
+curl -c .cookiejar -b .cookiejar -H "Content-Type: application/json" \
+    -X POST -d '{"username":"aUsername","password":"aPassword"}' \
+    $BASEURL/auth/login
+curl -c .cookiejar -b .cookiejar -H "Content-Type: application/json" \
+    -X POST -d "$dashboardJS" \
+    $BASEURL/dashboards
+curl -c .cookiejar -b .cookiejar $BASEURL/auth/logout
+```
