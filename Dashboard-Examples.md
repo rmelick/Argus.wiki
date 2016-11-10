@@ -11,6 +11,7 @@ This simple example illustrates how to create a dashboard.  While in this exampl
 the markup is provided as a constant, users will likely will generate content
 using an HTML document framework of their choice. 
 
+//Create a new dashboard.
 ```Java
 int maxConnections = 10;
 try (
@@ -34,6 +35,23 @@ try (
     dashboard.setShared(true);
     dashboard.setContent(content);
     dashboard = service.getDashboardService().createDashboard(dashboard);
+    service.getAuthService().logout();
+}
+```
+
+//Update an existing dashboard.
+```Java
+int maxConnections = 10;
+try (
+    ArgusService service = ArgusService.getInstance(
+      "https://argus.mycompany.com/argusws",
+      maxConnections)
+) {
+    service.getAuthService().login("aUsername", "aPassword");
+    Dashboard dashboard = service.getDashboardService().getDashboard(new BigInteger("12345"));
+    dashboard.setName("updatedDashboardName");
+    dashboard.setContent(updateContent);
+    dashboard = service.getDashboardService().updateDashboard(dashboard.getId(), dashboard);
     service.getAuthService().logout();
 }
 ```
