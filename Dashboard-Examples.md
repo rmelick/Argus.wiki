@@ -50,7 +50,7 @@ try (
     service.getAuthService().login("aUsername", "aPassword");
     Dashboard dashboard = service.getDashboardService().getDashboard(new BigInteger("12345"));
     dashboard.setName("updatedDashboardName");
-    dashboard.setContent(updateContent);
+    dashboard.setContent("updatedContent");
     dashboard = service.getDashboardService().updateDashboard(dashboard.getId(), dashboard);
     service.getAuthService().logout();
 }
