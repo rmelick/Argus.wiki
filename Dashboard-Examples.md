@@ -11,7 +11,7 @@ This simple example illustrates how to create a dashboard.  While in this exampl
 the markup is provided as a constant, users will likely will generate content
 using an HTML document framework of their choice. 
 
-//Create a new dashboard.
+1. Create a new dashboard.
 ```Java
 int maxConnections = 10;
 try (
@@ -39,7 +39,7 @@ try (
 }
 ```
 
-//Update an existing dashboard.
+2. Update an existing dashboard.
 ```Java
 int maxConnections = 10;
 try (
