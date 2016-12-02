@@ -10,7 +10,7 @@ In the syntax examples, the <time_series> token represents the result of either 
 |---|---|
 |[ABOVE](#above)|Culls all input metrics whose set of data point values, when evaluated, are not above the numerical limit.|
 |[ABSOLUTE](#absolute)|Converts the data point values to their corresponding absolute value.|
-|[ALIAS](#alias)    | Transforms the name one or more metrics. |
+|[ALIAS](#alias)    | Transforms the name of one or more metrics. |
 |[ANOMALY_DENSITY](#anomaly_density) | Calculates an anomaly score for each data point based on the probability density (PDF) of the data point value. |
 |[ANOMALY_KMEANS](#anomaly_kmeans) | Calculates an anomaly score for each data point using a K-Means clustering of the metric data. |
 |[ANOMALY_RPCA](#anomaly_rpca) | Calculates an anomaly score for each data point using RPCA for detecting anomalies in seasonal data. |
